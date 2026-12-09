@@ -20,6 +20,8 @@ export interface StoneData {
 
 export type StoneFit = 'cover' | 'contain'
 
+export type StoneCrop = [x: number, y: number, width: number, height: number]
+
 export interface StoneMotion {
   span?: number
   dur?: number
@@ -35,6 +37,7 @@ export interface StoneRendererOptions extends StoneMotion {
   ghost?: HTMLImageElement
   pieces: StonePiece[]
   fit: StoneFit
+  crop?: StoneCrop
   ground?: string
 }
 
@@ -95,6 +98,7 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     ghost,
     pieces,
     fit,
+    crop = [0, 0, 1, 1],
     span = 0.6,
     dur = 0.06,
     drop = [260, 520],
@@ -136,12 +140,21 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     const iw = image.naturalWidth || 1
     const ih = image.naturalHeight || 1
+    const [cx, cy, cw, ch] = crop
+    const rw = iw * cw
+    const rh = ih * ch
     const scale = fit === 'cover'
-      ? Math.max(width / iw, height / ih)
-      : Math.min(width / iw, height / ih)
-    const w = iw * scale
-    const h = ih * scale
-    return { width, height, dpr, x: (width - w) / 2, y: (height - h) / 2, w, h }
+      ? Math.max(width / rw, height / rh)
+      : Math.min(width / rw, height / rh)
+    return {
+      width,
+      height,
+      dpr,
+      x: (width - rw * scale) / 2 - cx * iw * scale,
+      y: (height - rh * scale) / 2 - cy * ih * scale,
+      w: iw * scale,
+      h: ih * scale,
+    }
   }
 
   function buildSprite(piece: StonePiece): Sprite {
