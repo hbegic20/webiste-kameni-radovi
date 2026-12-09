@@ -38,8 +38,8 @@ const at = ([x, y]: Point) => ({ left: `${(x / FRAME_W) * 100}%`, top: `${(y / F
 const { t } = useI18n()
 const img = useImage()
 
-const mapSrc = img('/images/mapa-bugojno-dark.jpg', { format: 'webp' })
-const badgeSrc = img('/images/kapija.jpg', { width: 192, format: 'webp' })
+const mapSrc = img('/images/mapa-bugojno-dark.jpg', { format: 'webp', quality: 90 })
+const badgeSrc = img('/images/kapija.jpg', { width: 192, format: 'webp', quality: 90 })
 
 const isMobile = ref(false)
 

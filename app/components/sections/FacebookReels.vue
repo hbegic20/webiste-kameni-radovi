@@ -35,7 +35,7 @@ const { t, tm, rt, locale } = useI18n()
 const { scrollTo } = useLenis()
 const img = useImage()
 
-const avatarSrc = img('/images/kapija.jpg', { width: 96, format: 'webp' })
+const avatarSrc = img('/images/kapija.jpg', { width: 96, format: 'webp', quality: 90 })
 const titles = computed(() => (tm('fb.reels') as unknown[]).map(m => rt(m as Parameters<typeof rt>[0])))
 
 const reels = computed(() => REELS.map((reel, i) => {
@@ -43,7 +43,7 @@ const reels = computed(() => REELS.map((reel, i) => {
   const views = t('fb.reelViews', { n: formatCompact(reel.views, locale.value) })
   return {
     key: reel.image,
-    src: img(reel.image, { format: 'webp' }),
+    src: img(reel.image, { format: 'webp', quality: 90 }),
     title,
     views,
     label: `${title}, ${views}. ${t('fb.watch')}`,

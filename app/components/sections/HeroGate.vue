@@ -33,9 +33,9 @@ const { t } = useI18n()
 const { scrollTo } = useLenis()
 const img = useImage()
 
-const imageSrc = img('/images/kapija.jpg', { format: 'webp' })
-const archSrc = img('/images/hero-kroz-luk-ograda.jpg', { format: 'webp' })
-const emptySrc = img('/images/kapija-empty.jpg', { format: 'webp' })
+const imageSrc = img('/images/kapija.jpg', { format: 'webp', quality: 90 })
+const archSrc = img('/images/hero-kroz-luk-ograda.jpg', { format: 'webp', quality: 90 })
+const emptySrc = img('/images/kapija-empty.jpg', { format: 'webp', quality: 90 })
 
 useHead({
   link: [

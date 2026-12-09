@@ -69,5 +69,6 @@ export default defineNuxtConfig({
 
   image: {
     format: ['avif', 'webp'],
+    quality: 90,
   },
 })

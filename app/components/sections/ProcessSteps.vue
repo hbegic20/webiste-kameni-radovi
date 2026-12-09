@@ -19,8 +19,8 @@ const { t } = useI18n()
 const { scrollTo } = useLenis()
 const img = useImage()
 
-const imageSrc = img('/images/stepenice.jpg', { format: 'webp' })
-const emptySrc = img('/images/stepenice-empty.jpg', { format: 'webp' })
+const imageSrc = img('/images/stepenice.jpg', { format: 'webp', quality: 90 })
+const emptySrc = img('/images/stepenice-empty.jpg', { format: 'webp', quality: 90 })
 
 const steps = computed(() => MARKER_Y.map((markerY, i) => ({
   key: i + 1,

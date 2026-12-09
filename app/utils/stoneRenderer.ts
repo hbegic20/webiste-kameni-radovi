@@ -90,6 +90,11 @@ export function seededRandom(seed: number): () => number {
   }
 }
 
+function smooth(context: CanvasRenderingContext2D) {
+  context.imageSmoothingEnabled = true
+  context.imageSmoothingQuality = 'high'
+}
+
 function clamp01(v: number): number {
   return v < 0 ? 0 : v > 1 ? 1 : v
 }
@@ -185,6 +190,7 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     sprite.height = Math.max(1, Math.ceil(h * map.dpr))
     const sctx = sprite.getContext('2d')
     if (sctx) {
+      smooth(sctx)
       sctx.scale(map.dpr, map.dpr)
       sctx.translate(-x, -y)
       sctx.beginPath()
@@ -212,6 +218,7 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     layer.height = canvas.height
     const lctx = layer.getContext('2d')
     if (!lctx) return null
+    smooth(lctx)
     lctx.scale(map.dpr, map.dpr)
     lctx.drawImage(image, map.x, map.y, map.w, map.h)
     lctx.globalCompositeOperation = 'destination-out'
@@ -281,6 +288,7 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     lastP = p
     if (sprites.length !== count) return
     const { dpr } = map
+    smooth(ctx)
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.globalAlpha = 1
     ctx.clearRect(0, 0, map.width, map.height)
