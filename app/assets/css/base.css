@@ -94,6 +94,40 @@ p {
   border: 0;
 }
 
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: var(--r-pill);
+  font-family: var(--f-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn--primary {
+  background: var(--c-fire);
+  color: var(--c-bg);
+}
+
+.btn--primary:hover {
+  background: var(--c-ember);
+}
+
+.btn--secondary {
+  border: 1.5px solid var(--c-border-3);
+  color: var(--c-text);
+}
+
+.btn--secondary:hover {
+  border-color: var(--c-text-2);
+}
+
 @media (pointer: fine) {
   body, body * { cursor: url(/cursors/cursor-hammer.png) 9 26, auto; }
   a, a *, button, button *, select, label { cursor: url(/cursors/cursor-hammer-link.png) 9 26, pointer; }

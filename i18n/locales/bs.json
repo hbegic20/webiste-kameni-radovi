@@ -15,7 +15,10 @@
     "seeWork": "Pogledajte radove",
     "archEyebrow": "Naši radovi · 01",
     "archTitle": "Uđite u naše radove",
-    "archCta": "Pogledajte sve radove →"
+    "archCta": "Pogledajte sve radove →",
+    "counter": "Kamen",
+    "canvasLabel": "Kamena kapija se gradi kamen po kamen",
+    "archAlt": "Kamena ograda viđena kroz luk kapije"
   },
   "services": {
     "1": {

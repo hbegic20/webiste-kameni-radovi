@@ -1,14 +1,15 @@
 import { gsap } from 'gsap'
 import type { Ref } from 'vue'
 
-export function useGsap(scope: Ref<HTMLElement | null>, setup: (self: gsap.Context) => void) {
-  let ctx: gsap.Context | undefined
+export function useGsap(scope: Ref<HTMLElement | null>, setup: (mm: gsap.MatchMedia) => void) {
+  let mm: gsap.MatchMedia | undefined
 
   onMounted(() => {
-    ctx = gsap.context(setup, scope.value ?? undefined)
+    mm = gsap.matchMedia(scope.value ?? undefined)
+    setup(mm)
   })
 
   onBeforeUnmount(() => {
-    ctx?.revert()
+    mm?.revert()
   })
 }
