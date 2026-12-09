@@ -31,6 +31,7 @@ export interface StoneMotion {
   scaleFrom?: number
   seed?: number
   reveal?: [number, number]
+  revealBase?: number
 }
 
 export interface StoneRendererOptions extends StoneMotion {
@@ -109,6 +110,7 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     seed = 20261209,
     ground = '#0F0D0B',
     reveal,
+    revealBase = 0,
   } = options
 
   const context = canvas.getContext('2d')
@@ -204,7 +206,7 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
   }
 
   function buildSurroundings(): HTMLCanvasElement | null {
-    if (!reveal) return null
+    if (!reveal || ghost) return null
     const layer = document.createElement('canvas')
     layer.width = canvas.width
     layer.height = canvas.height
@@ -256,10 +258,12 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     if (reveal) {
       ctx.fillStyle = ground
       ctx.fillRect(0, 0, map.width, map.height)
-      const alpha = clamp01((p - reveal[0]) / (reveal[1] - reveal[0]))
-      if (alpha > 0 && surroundings) {
+      const t = clamp01((p - reveal[0]) / (reveal[1] - reveal[0]))
+      const alpha = revealBase + (1 - revealBase) * t
+      if (alpha > 0) {
         ctx.globalAlpha = alpha
-        ctx.drawImage(surroundings, 0, 0, map.width, map.height)
+        if (ghost) ctx.drawImage(ghost, map.x, map.y, map.w, map.h)
+        else if (surroundings) ctx.drawImage(surroundings, 0, 0, map.width, map.height)
         ctx.globalAlpha = 1
       }
       return

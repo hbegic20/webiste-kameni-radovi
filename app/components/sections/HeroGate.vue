@@ -23,6 +23,7 @@ interface Geometry {
 const DESIGN_SIZE = 820
 const ARCH_CENTRE = [351, 500] as const
 const ARCH = { left: 206, right: 495, spring: 381, bottom: 660, rx: 141, ry: 70 } as const
+const REVEAL_BASE = 0.4
 const DESKTOP_ZOOM = 5.6
 const MOBILE_ZOOM = 6
 const MOBILE_PIN = 1700
@@ -34,9 +35,13 @@ const img = useImage()
 
 const imageSrc = img('/images/kapija.jpg', { format: 'webp' })
 const archSrc = img('/images/hero-kroz-luk-ograda.jpg', { format: 'webp' })
+const emptySrc = img('/images/kapija-empty.jpg', { format: 'webp' })
 
 useHead({
-  link: [{ rel: 'preload', as: 'image', href: imageSrc, fetchpriority: 'high' }],
+  link: [
+    { rel: 'preload', as: 'image', href: emptySrc, fetchpriority: 'high' },
+    { rel: 'preload', as: 'image', href: imageSrc },
+  ],
 })
 
 const root = ref<HTMLElement | null>(null)
@@ -62,6 +67,7 @@ const stoneMotion = computed<StoneMotion>(() => ({
   drop: isMobile.value ? [228, 420] : [380, 700],
   dx: 40,
   reveal: [0.5, 0.58],
+  revealBase: REVEAL_BASE,
 }))
 
 let progress = 0
@@ -325,11 +331,20 @@ useGsap(root, (mm) => {
           ref="photo"
           class="hero-photo"
         >
+          <img
+            class="hero-backdrop"
+            :src="emptySrc"
+            alt=""
+            width="540"
+            height="540"
+            fetchpriority="high"
+          >
           <StoneCanvas
             ref="stones"
             class="hero-canvas"
             dataset="/data/stones-kapija.json"
             :image="imageSrc"
+            :ghost="emptySrc"
             :label="t('hero.canvasLabel')"
             :motion="stoneMotion"
             fit="cover"
@@ -415,11 +430,17 @@ useGsap(root, (mm) => {
   transform-origin: 0 0;
 }
 
+.hero-backdrop,
 .hero-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.hero-backdrop {
+  object-fit: cover;
+  opacity: 0.4;
 }
 
 .hero-sweep {

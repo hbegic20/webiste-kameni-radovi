@@ -20,6 +20,7 @@ const { scrollTo } = useLenis()
 const img = useImage()
 
 const imageSrc = img('/images/stepenice.jpg', { format: 'webp' })
+const emptySrc = img('/images/stepenice-empty.jpg', { format: 'webp' })
 
 const steps = computed(() => MARKER_Y.map((markerY, i) => ({
   key: i + 1,
@@ -43,6 +44,7 @@ const stoneMotion = computed<StoneMotion>(() => ({
   dur: 0.06,
   drop: isMobile.value ? [156, 312] : [260, 520],
   reveal: [0.68, 0.76],
+  revealBase: 0.4,
 }))
 
 const root = ref<HTMLElement | null>(null)
@@ -211,6 +213,7 @@ useGsap(root, (mm) => {
                 class="process-canvas"
                 dataset="/data/stones-stepenice.json"
                 :image="imageSrc"
+                :ghost="emptySrc"
                 :label="t('process.canvasLabel')"
                 :motion="stoneMotion"
                 fit="cover"

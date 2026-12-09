@@ -43,6 +43,8 @@ const img = useImage()
 
 const desktopImage = img('/images/rostilj.jpg', { width: 1920, format: 'webp' })
 const mobileImage = img('/images/rostilj.jpg', { width: 1024, format: 'webp' })
+const emptyDesktop = img('/images/rostilj-empty.jpg', { width: 1920, format: 'webp' })
+const emptyMobile = img('/images/rostilj-empty.jpg', { width: 1024, format: 'webp' })
 
 const isMobile = ref(false)
 const placed = ref(0)
@@ -78,6 +80,7 @@ const stoneMotion = computed<StoneMotion>(() => ({
   dur: 0.06,
   drop: isMobile.value ? [156, 312] : [260, 520],
   reveal: [BUILD_END, FIRE_START],
+  revealBase: 0.4,
 }))
 
 const root = ref<HTMLElement | null>(null)
@@ -331,6 +334,7 @@ useGsap(root, (mm) => {
           class="work-canvas"
           :dataset="isMobile ? '/data/stones-rostilj-mobile.json' : '/data/stones-rostilj.json'"
           :image="isMobile ? mobileImage : desktopImage"
+          :ghost="isMobile ? emptyMobile : emptyDesktop"
           :crop="isMobile ? MOBILE_CROP : undefined"
           :label="t('work.canvasLabel')"
           :motion="stoneMotion"
