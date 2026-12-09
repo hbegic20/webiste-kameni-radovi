@@ -1,0 +1,110 @@
+{
+  "nav": {
+    "services": "Leistungen",
+    "work": "Projekte",
+    "process": "So arbeiten wir",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "eyebrow": "Kameni Radovi Begić · Bugojno",
+    "intro": "Stein für Stein.",
+    "introSub": "So entsteht jede unserer Arbeiten.",
+    "title": "Stein, der Generationen überdauert.",
+    "text": "Tore, Zäune, Grills, Kamine und Fassaden aus massivem Naturstein.",
+    "call": "Anrufen",
+    "seeWork": "Projekte ansehen",
+    "archEyebrow": "Unsere Projekte · 01",
+    "archTitle": "Treten Sie ein in unsere Arbeiten",
+    "archCta": "Alle Projekte ansehen →"
+  },
+  "services": {
+    "1": {
+      "title": "Grills und Brotöfen",
+      "text": "Gemauerte Grills mit Brot- und Sač-Öfen aus Ziegel und Naturstein, überdacht oder im Freien."
+    },
+    "2": {
+      "title": "Kamine",
+      "text": "Innen- und Außenkamine mit Natursteinverkleidung, die wärmen und den Raum schmücken."
+    },
+    "3": {
+      "title": "Zäune und Mauern",
+      "text": "Zäune und Stützmauern aus massivem Naturstein, gebaut für Generationen."
+    },
+    "4": {
+      "title": "Tore und Bögen",
+      "text": "Eingangstore mit Steinbogen, Pfeiler und Brunnen aus Stein."
+    },
+    "5": {
+      "title": "Fassaden und Verkleidungen",
+      "text": "Steinplattenverkleidung für Fassaden, Sockel und Innenwände."
+    },
+    "6": {
+      "title": "Wege und Treppen",
+      "text": "Steinwege, Treppen und Hofgestaltung aus Naturstein."
+    },
+    "title": "Was wir bauen",
+    "cta": "Angebot anfordern →"
+  },
+  "work": {
+    "eyebrow": "Unsere Projekte · Grills",
+    "title": "Grills aus Stein.",
+    "text": "Sehen Sie, wie er entsteht: Ziegel für Ziegel, Stein für Stein.",
+    "phases": [
+      "Steinfundament",
+      "Arbeitsplatte",
+      "Feuerraum und Bogen",
+      "Stufenhaube",
+      "Schornstein",
+      "Erstes Feuer"
+    ],
+    "counter": "Stück",
+    "final": "Wir bauen ihn für Sie.",
+    "finalText": "Gemauerte Grills mit Öfen aus Ziegel und Naturstein, nach Maß.",
+    "cta": "Angebot anfordern"
+  },
+  "process": {
+    "1": {
+      "title": "Besuch und Aufmaß",
+      "text": "Wir kommen vorbei, messen aus und hören uns Ihre Wünsche an."
+    },
+    "2": {
+      "title": "Steinauswahl",
+      "text": "Gemeinsam wählen wir Stein und Optik, mit einem Richtpreis."
+    },
+    "3": {
+      "title": "Bau",
+      "text": "Wir bauen von Hand, Stein für Stein, sauber und termingerecht."
+    },
+    "4": {
+      "title": "Übergabe",
+      "text": "Wir übergeben die fertige Arbeit, sauber und einsatzbereit."
+    },
+    "eyebrow": "So arbeiten wir",
+    "title": "Schritt für Schritt.",
+    "text": "Wie unsere Steintreppen: Jeder Schritt ist solide, von Hand gesetzt und an seinem Platz.",
+    "cta": "Kostenlosen Besichtigungstermin vereinbaren →"
+  },
+  "fb": {
+    "eyebrow": "Facebook · Reels",
+    "title": "Sehen Sie uns bei der Arbeit.",
+    "text": "Auf unserer Facebook-Seite zeigen wir kurze Videos von der Baustelle, vom ersten Stein bis zum ersten Feuer.",
+    "stats": {
+      "views": "Videoaufrufe",
+      "followers": "Follower",
+      "reels": "Reels"
+    },
+    "follow": "Folgen Sie uns auf Facebook",
+    "all": "Alle Videos"
+  },
+  "contact": {
+    "eyebrow": "Standort",
+    "title": "Wir sind in Ihrer Nähe.",
+    "text": "Vesela b.b., 70230 Bugojno, etwa 3 km vom Zentrum Bugojnos. Wir arbeiten in Bugojno und Umgebung.",
+    "call": "Anrufen",
+    "directions": "Route planen",
+    "centre": "Bugojno · Zentrum"
+  },
+  "footer": {
+    "rights": "© {year} Kameni Radovi Begić · Vesela b.b., 70230 Bugojno"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "nav": {
+    "services": "Services",
+    "work": "Our work",
+    "process": "How we work",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Kameni Radovi Begić · Bugojno",
+    "intro": "Stone by stone.",
+    "introSub": "This is how every one of our projects is made.",
+    "title": "Stone that lasts for generations.",
+    "text": "Gates, walls, grills, fireplaces and facades in solid natural stone.",
+    "call": "Call us",
+    "seeWork": "See our work",
+    "archEyebrow": "Our work · 01",
+    "archTitle": "Step into our work",
+    "archCta": "See all projects →"
+  },
+  "services": {
+    "1": {
+      "title": "Grills and bread ovens",
+      "text": "Built grills with bread and sač ovens in brick and natural stone, covered or in the open."
+    },
+    "2": {
+      "title": "Fireplaces",
+      "text": "Indoor and outdoor fireplaces clad in natural stone that warm and adorn the space."
+    },
+    "3": {
+      "title": "Fences and walls",
+      "text": "Fences and retaining walls in solid natural stone, built to last for generations."
+    },
+    "4": {
+      "title": "Gates and arches",
+      "text": "Entrance gates with stone arches, pillars and stone fountains."
+    },
+    "5": {
+      "title": "Facades and cladding",
+      "text": "Stone slab cladding for facades, plinths and interior walls."
+    },
+    "6": {
+      "title": "Paths and steps",
+      "text": "Stone paths, staircases and yard landscaping in natural stone."
+    },
+    "title": "What we build",
+    "cta": "Request a quote →"
+  },
+  "work": {
+    "eyebrow": "Our work · Grills",
+    "title": "Stone grills.",
+    "text": "Watch it take shape: brick by brick, stone by stone.",
+    "phases": [
+      "Stone base",
+      "Worktop",
+      "Firebox and arch",
+      "Stepped hood",
+      "Chimney",
+      "First fire"
+    ],
+    "counter": "Piece",
+    "final": "We build it for you.",
+    "finalText": "Built grills with ovens in brick and natural stone, made to measure.",
+    "cta": "Request a quote"
+  },
+  "process": {
+    "1": {
+      "title": "Site visit and measuring",
+      "text": "We come to you, measure the space and listen to what you want."
+    },
+    "2": {
+      "title": "Choosing the stone",
+      "text": "Together we choose the stone and the look, with an estimated price."
+    },
+    "3": {
+      "title": "Building",
+      "text": "We build by hand, stone by stone, cleanly and on schedule."
+    },
+    "4": {
+      "title": "Handover",
+      "text": "We hand over the finished work, clean and ready to use."
+    },
+    "eyebrow": "How we work",
+    "title": "Step by step.",
+    "text": "Like our stone steps: every step is solid, laid by hand and in its place.",
+    "cta": "Book a free site visit →"
+  },
+  "fb": {
+    "eyebrow": "Facebook · Reels",
+    "title": "See us at work.",
+    "text": "On our Facebook page we post short videos from our sites, from the first stone to the first fire.",
+    "stats": {
+      "views": "video views",
+      "followers": "followers",
+      "reels": "reels"
+    },
+    "follow": "Follow us on Facebook",
+    "all": "All videos"
+  },
+  "contact": {
+    "eyebrow": "Location",
+    "title": "We're close to you.",
+    "text": "Vesela b.b., 70230 Bugojno, about 3 km from Bugojno centre. We work in Bugojno and the surrounding area.",
+    "call": "Call",
+    "directions": "Get directions",
+    "centre": "Bugojno · centre"
+  },
+  "footer": {
+    "rights": "© {year} Kameni Radovi Begić · Vesela b.b., 70230 Bugojno"
+  }
+}

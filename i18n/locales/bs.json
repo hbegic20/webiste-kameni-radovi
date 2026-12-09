@@ -1,0 +1,110 @@
+{
+  "nav": {
+    "services": "Usluge",
+    "work": "Radovi",
+    "process": "Kako radimo",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "eyebrow": "Kameni Radovi Begić · Bugojno",
+    "intro": "Kamen po kamen.",
+    "introSub": "Ovako nastaje svaki naš rad.",
+    "title": "Kamen koji traje generacijama.",
+    "text": "Kapije, ograde, roštilji, kamini i fasade od punog prirodnog kamena.",
+    "call": "Pozovite",
+    "seeWork": "Pogledajte radove",
+    "archEyebrow": "Naši radovi · 01",
+    "archTitle": "Uđite u naše radove",
+    "archCta": "Pogledajte sve radove →"
+  },
+  "services": {
+    "1": {
+      "title": "Roštilji i krušne peći",
+      "text": "Zidani roštilji s pećima za hljeb i ispod sača, u cigli i prirodnom kamenu, pod nadstrešnicom ili na otvorenom."
+    },
+    "2": {
+      "title": "Kamini",
+      "text": "Unutrašnji i vanjski kamini obloženi prirodnim kamenom, koji griju i krase prostor."
+    },
+    "3": {
+      "title": "Ograde i zidovi",
+      "text": "Ograde i potporni zidovi od punog prirodnog kamena, građeni da traju generacijama."
+    },
+    "4": {
+      "title": "Kapije i lukovi",
+      "text": "Ulazne kapije s kamenim lukom, stubovi i česme u kamenu."
+    },
+    "5": {
+      "title": "Fasade i obloge",
+      "text": "Obloge od kamenih ploča za fasade, sokle i unutrašnje zidove."
+    },
+    "6": {
+      "title": "Staze i stepenice",
+      "text": "Kamene staze, stepeništa i uređenje dvorišta od prirodnog kamena."
+    },
+    "title": "Šta gradimo",
+    "cta": "Zatražite ponudu →"
+  },
+  "work": {
+    "eyebrow": "Naši radovi · Roštilji",
+    "title": "Roštilji od kamena.",
+    "text": "Pogledajte kako nastaje: cigla po cigla, kamen po kamen.",
+    "phases": [
+      "Temelj od kamena",
+      "Radna ploča",
+      "Ložište i luk",
+      "Stepenasta kapa",
+      "Dimnjak",
+      "Prva vatra"
+    ],
+    "counter": "Komad",
+    "final": "Gradimo ga za vas.",
+    "finalText": "Zidani roštilji s pećima, u cigli i prirodnom kamenu, po vašoj mjeri.",
+    "cta": "Zatražite ponudu"
+  },
+  "process": {
+    "1": {
+      "title": "Dolazak i mjerenje",
+      "text": "Dođemo na lokaciju, izmjerimo prostor i čujemo šta želite."
+    },
+    "2": {
+      "title": "Izbor kamena",
+      "text": "Zajedno biramo kamen i izgled, uz okvirnu cijenu."
+    },
+    "3": {
+      "title": "Izgradnja",
+      "text": "Gradimo ručno, kamen po kamen, uredno i u dogovorenom roku."
+    },
+    "4": {
+      "title": "Predaja",
+      "text": "Predajemo gotov rad, čist i spreman za korištenje."
+    },
+    "eyebrow": "Kako radimo",
+    "title": "Korak po korak.",
+    "text": "Kao naše kamene stepenice: svaki korak je čvrst, ručno složen i na svom mjestu.",
+    "cta": "Zakažite besplatan dolazak →"
+  },
+  "fb": {
+    "eyebrow": "Facebook · Reels",
+    "title": "Pogledajte nas na djelu.",
+    "text": "Na našoj Facebook stranici objavljujemo kratke videe s gradilišta, od prvog kamena do prve vatre.",
+    "stats": {
+      "views": "pregleda videa",
+      "followers": "pratilaca",
+      "reels": "reelsa"
+    },
+    "follow": "Pratite nas na Facebooku",
+    "all": "Svi videi"
+  },
+  "contact": {
+    "eyebrow": "Lokacija",
+    "title": "Tu smo, blizu vas.",
+    "text": "Vesela b.b., 70230 Bugojno, oko 3 km od centra Bugojna. Radimo u Bugojnu i okolini.",
+    "call": "Pozovi",
+    "directions": "Upute do nas",
+    "centre": "Bugojno · centar"
+  },
+  "footer": {
+    "rights": "© {year} Kameni Radovi Begić · Vesela b.b., 70230 Bugojno"
+  }
+}
