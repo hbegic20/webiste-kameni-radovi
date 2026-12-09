@@ -110,7 +110,18 @@
       "reels": "Reels"
     },
     "follow": "Folgen Sie uns auf Facebook",
-    "all": "Alle Videos"
+    "all": "Alle Videos",
+    "reels": [
+      "Erstes Feuer im neuen Grill",
+      "Grill aus Ziegel und Stein",
+      "Sommerküche aus Stein",
+      "Pflaster aus Steinplatten",
+      "Steintreppe und Steinweg",
+      "Mit Stein verkleideter Brunnen"
+    ],
+    "reelViews": "{n} Aufrufe",
+    "watch": "Auf Facebook ansehen",
+    "phoneLabel": "Reels der Seite Kameni Radovi Begić"
   },
   "contact": {
     "eyebrow": "Standort",

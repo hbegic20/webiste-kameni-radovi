@@ -110,7 +110,18 @@
       "reels": "reels"
     },
     "follow": "Follow us on Facebook",
-    "all": "All videos"
+    "all": "All videos",
+    "reels": [
+      "First fire in a new grill",
+      "Brick and stone grill",
+      "Stone summer kitchen",
+      "Paving with stone slabs",
+      "Stone steps and path",
+      "Well clad in stone"
+    ],
+    "reelViews": "{n} views",
+    "watch": "Watch on Facebook",
+    "phoneLabel": "Reels from the Kameni Radovi Begić page"
   },
   "contact": {
     "eyebrow": "Location",

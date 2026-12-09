@@ -110,7 +110,18 @@
       "reels": "reelsa"
     },
     "follow": "Pratite nas na Facebooku",
-    "all": "Svi videi"
+    "all": "Svi videi",
+    "reels": [
+      "Prva vatra u novom roštilju",
+      "Roštilj od cigle i kamena",
+      "Ljetna kuhinja u kamenu",
+      "Popločavanje kamenim pločama",
+      "Kamene stepenice i staza",
+      "Bunar obložen kamenom"
+    ],
+    "reelViews": "{n} pregleda",
+    "watch": "Pogledajte na Facebooku",
+    "phoneLabel": "Reelsi stranice Kameni Radovi Begić"
   },
   "contact": {
     "eyebrow": "Lokacija",
