@@ -33,11 +33,10 @@ const { scrollTo } = useLenis()
 const img = useImage()
 
 const imageSrc = img('/images/kapija.jpg', { format: 'webp' })
-const ghostSrc = img('/images/kapija-ghost.jpg', { format: 'webp' })
 const archSrc = img('/images/hero-kroz-luk-ograda.jpg', { format: 'webp' })
 
 useHead({
-  link: [{ rel: 'preload', as: 'image', href: ghostSrc, fetchpriority: 'high' }],
+  link: [{ rel: 'preload', as: 'image', href: imageSrc, fetchpriority: 'high' }],
 })
 
 const root = ref<HTMLElement | null>(null)
@@ -62,6 +61,7 @@ const stoneMotion = computed<StoneMotion>(() => ({
   dur: 0.06,
   drop: isMobile.value ? [228, 420] : [380, 700],
   dx: 40,
+  reveal: [0.5, 0.58],
 }))
 
 let progress = 0
@@ -325,20 +325,11 @@ useGsap(root, (mm) => {
           ref="photo"
           class="hero-photo"
         >
-          <img
-            class="hero-ghost"
-            :src="ghostSrc"
-            alt=""
-            width="540"
-            height="540"
-            fetchpriority="high"
-          >
           <StoneCanvas
             ref="stones"
             class="hero-canvas"
             dataset="/data/stones-kapija.json"
             :image="imageSrc"
-            :ghost="ghostSrc"
             :label="t('hero.canvasLabel')"
             :motion="stoneMotion"
             fit="cover"
@@ -424,16 +415,11 @@ useGsap(root, (mm) => {
   transform-origin: 0 0;
 }
 
-.hero-ghost,
 .hero-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.hero-ghost {
-  object-fit: cover;
 }
 
 .hero-sweep {

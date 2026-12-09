@@ -30,6 +30,7 @@ export interface StoneMotion {
   dx?: number
   scaleFrom?: number
   seed?: number
+  reveal?: [number, number]
 }
 
 export interface StoneRendererOptions extends StoneMotion {
@@ -107,6 +108,7 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     scaleFrom = 0.8,
     seed = 20261209,
     ground = '#0F0D0B',
+    reveal,
   } = options
 
   const context = canvas.getContext('2d')
@@ -129,9 +131,11 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     bandEnds[piece.band] = Math.max(bandEnds[piece.band] ?? 0, end)
   })
   const finishedAt = (count > 0 ? motion[count - 1]!.start : 0) + dur
+  const completeAt = reveal ? Math.max(finishedAt, reveal[1]) : finishedAt
 
   let map: Mapping = { width: 0, height: 0, dpr: 1, x: 0, y: 0, w: 0, h: 0 }
   let sprites: Sprite[] = []
+  let surroundings: HTMLCanvasElement | null = null
   let lastP = 0
 
   function measure(): Mapping {
@@ -199,12 +203,41 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     }
   }
 
+  function buildSurroundings(): HTMLCanvasElement | null {
+    if (!reveal) return null
+    const layer = document.createElement('canvas')
+    layer.width = canvas.width
+    layer.height = canvas.height
+    const lctx = layer.getContext('2d')
+    if (!lctx) return null
+    lctx.scale(map.dpr, map.dpr)
+    lctx.drawImage(image, map.x, map.y, map.w, map.h)
+    lctx.globalCompositeOperation = 'destination-out'
+    lctx.beginPath()
+    for (const piece of pieces) {
+      piece.p.forEach(([nx, ny], i) => {
+        const x = map.x + nx * map.w
+        const y = map.y + ny * map.h
+        if (i === 0) lctx.moveTo(x, y)
+        else lctx.lineTo(x, y)
+      })
+      lctx.closePath()
+    }
+    lctx.fill()
+    return layer
+  }
+
   function releaseSprites() {
     for (const sprite of sprites) {
       sprite.canvas.width = 0
       sprite.canvas.height = 0
     }
     sprites = []
+    if (surroundings) {
+      surroundings.width = 0
+      surroundings.height = 0
+      surroundings = null
+    }
   }
 
   function resize() {
@@ -212,11 +245,25 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     canvas.width = Math.max(1, Math.round(map.width * map.dpr))
     canvas.height = Math.max(1, Math.round(map.height * map.dpr))
     releaseSprites()
-    if (map.width > 0 && map.height > 0) sprites = pieces.map(buildSprite)
+    if (map.width > 0 && map.height > 0) {
+      sprites = pieces.map(buildSprite)
+      surroundings = buildSurroundings()
+    }
     render(lastP)
   }
 
-  function drawBackground() {
+  function drawBackground(p: number) {
+    if (reveal) {
+      ctx.fillStyle = ground
+      ctx.fillRect(0, 0, map.width, map.height)
+      const alpha = clamp01((p - reveal[0]) / (reveal[1] - reveal[0]))
+      if (alpha > 0 && surroundings) {
+        ctx.globalAlpha = alpha
+        ctx.drawImage(surroundings, 0, 0, map.width, map.height)
+        ctx.globalAlpha = 1
+      }
+      return
+    }
     if (ghost) {
       ctx.drawImage(ghost, map.x, map.y, map.w, map.h)
     }
@@ -234,12 +281,12 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     ctx.globalAlpha = 1
     ctx.clearRect(0, 0, map.width, map.height)
 
-    if (p >= finishedAt) {
+    if (p >= completeAt) {
       ctx.drawImage(image, map.x, map.y, map.w, map.h)
       return
     }
 
-    drawBackground()
+    drawBackground(p)
 
     for (let i = 0; i < count; i++) {
       const m = motion[i]!

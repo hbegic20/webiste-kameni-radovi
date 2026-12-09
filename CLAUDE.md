@@ -94,10 +94,10 @@ Copy `images/`, `data/` and `cursors/` into `public/`, and `tools/` to the repo 
 
 | File | Use |
 |---|---|
-| `images/kapija.jpg`, `kapija-ghost.jpg` | S1 gate photo and its "empty" version (gate darkened to a silhouette) |
+| `images/kapija.jpg`, `kapija-ghost.jpg` | S1 gate photo. The ghost (gate darkened to a silhouette) is **no longer used**, see §5 |
 | `images/hero-kroz-luk-ograda.jpg` | S1 photo seen through the arch (background **C**, the stone fence) |
-| `images/rostilj.jpg` (2048×1536), `rostilj-ghost.jpg` | S3 grill photo and its ghost |
-| `images/stepenice.jpg`, `stepenice-ghost.jpg` | S4 stone steps (frame from a reel, 882×1568) |
+| `images/rostilj.jpg` (2048×1536), `rostilj-ghost.jpg` | S3 grill photo (ghost no longer used) |
+| `images/stepenice.jpg`, `stepenice-ghost.jpg` | S4 stone steps (frame from a reel, 882×1568; ghost no longer used) |
 | `images/mapa-bugojno-dark.jpg` | S6 map of Bugojno, restyled dark (from OpenStreetMap) |
 | `images/usluge-*.jpg` | S2 service slab photos (kamin, ograda, fasada, staza). Roštilj uses `rostilj.jpg`, kapije uses `kapija.jpg` |
 | `images/reels/*.jpg` | S5 reel thumbnails |
@@ -167,14 +167,16 @@ createStoneRenderer(canvas, {
   rot = 50,               // max start rotation (deg, ±rot/2)
   dx = 60,                // max sideways drift
   scaleFrom = 0.8,
+  crop?,                  // [x, y, w, h] normalised source rectangle to fit instead of the full image
+  reveal?,                // [from, to] in p: the surroundings fade in over this window (see step 3)
 }): { render(p:number): void; resize(): void; destroy(): void; placedCount(p): number; bandDone(): number[] }
 ```
 
 **Algorithm**
 1. On init (and on resize) compute the image→canvas mapping (cover or contain, DPR-aware: canvas size = CSS size × `min(devicePixelRatio, 2)`).
 2. **Pre-render every piece once** to its own small offscreen canvas (bounding box of the polygon): clip with the polygon path, then `drawImage` the photo. Keep the sprites and their offsets. *Never clip per frame*; that is too slow with 450 pieces.
-3. `render(p)`: draw the ghost image (or the dark ground `--c-bg-deep`), then for every piece with local `t = clamp((p - start_i)/dur)` > 0, use `e = backOut(t)` (overshoot 1.70158) and draw its sprite with `translate(dx_i*(1-min(e,1)), -drop_i*(1-e))`, `rotate(rot_i*(1-e))`, `scale(scaleFrom + (1-scaleFrom)*min(e,1))` around the piece centroid, at alpha `min(1, t*4)`.
-4. **When every piece has landed** (`p ≥ span + dur`), draw the full original photo once, so there are no seams.
+3. `render(p)`: draw the dark ground `--c-bg-deep`. With `reveal`, also draw the **surroundings** (the photo with every piece polygon cut out, pre-rendered once) at alpha `clamp((p - reveal[0]) / (reveal[1] - reveal[0]))`. **Do not draw a ghost silhouette**: the owner wants the structure to look built from nothing, so it assembles on the dark ground and the yard fades in only after the last piece has landed (reveal starts at the build end, so there are never dark holes). Then for every piece with local `t = clamp((p - start_i)/dur)` > 0, use `e = backOut(t)` (overshoot 1.70158) and draw its sprite with `translate(dx_i*(1-min(e,1)), -drop_i*(1-e))`, `rotate(rot_i*(1-e))`, `scale(scaleFrom + (1-scaleFrom)*min(e,1))` around the piece centroid, at alpha `min(1, t*4)`.
+4. **When every piece has landed and the reveal is done** (`p ≥ max(span + dur, reveal[1])`), draw the full original photo once, so there are no seams.
 5. Use a seeded random (`seed = (seed*16807) % 2147483647`) so every visit looks the same.
 6. Expose `bandDone()`: for each band, the `p` at which its last piece lands. The section HUDs use it.
 
@@ -205,7 +207,7 @@ Pin lengths are given as scroll distance. Desktop timing uses `p` (0→1 over th
 
 ### S1 · HeroGate, "Kamen po kamen" + through the arch (`#pocetna`)
 **Desktop** (pin ≈ 4 × viewport height). Left text column (x 60, width 440) + photo frame 820×820 (right, radius 20, `--c-bg-deep`).
-- `0–0.44`: **165 gate stones** fly in (`stones-kapija.json`, `span 0.44`, `drop 380–700`, `dx ±40`) over `kapija-ghost.jpg`. The counter "KAMEN n / 165" (mono) counts placed pieces.
+- `0–0.44`: **165 gate stones** fly in (`stones-kapija.json`, `span 0.44`, `drop 380–700`, `dx ±40`) on the dark ground; the surroundings fade in over `0.50–0.58`. The counter "KAMEN n / 165" (mono) counts placed pieces.
 - `0.50–0.64`: a warm light sweep crosses the photo (diagonal gradient band, `mix-blend-mode: soft-light`). The text swaps from intro ("Kamen po kamen." + sub) to final ("Kamen koji traje generacijama." + p + buttons "Pozovite 061 764 068" / "Pogledajte radove").
 - `0.64–0.70`: the text column fades out.
 - `0.66–0.92`: **through the arch.** The frame grows from (560, 40, 820×820, r20) to full screen (0, 0, 100vw×100vh, r0), and the photo group zooms around the arch opening centre (photo space 351/820, 500/820) with scale `5.6^z` (z eased inOut), keeping that centre moving to the viewport centre. Inside the arch, clipped by the opening path (in 820-space: `M206 660 L206 381 A141 70 0 0 1 495 381 L495 660 Z`, transformed by the same matrix), `hero-kroz-luk-ograda.jpg` (object-position 50% 60%) fades in over `0.68–0.80`.
@@ -221,7 +223,7 @@ Six stacked slabs (absolute, same box). Desktop slab: text left 50% (number "01 
 
 ### S3 · WorkGrill, "Roštilji od kamena" (`#radovi`)
 Desktop: text column (x 60, width 340) + photo frame 960×720 (x 440, y 90, r20). Mobile: header, then the photo cropped to the grill (crop in source px: x 280, y 60, 1500×1460), then the HUD.
-- `0–0.58`: **450 bricks** (`stones-rostilj.json`; mobile: `-mobile`, 123 pieces) build bottom to top over `rostilj-ghost.jpg`.
+- `0–0.58`: **450 bricks** (`stones-rostilj.json`; mobile: `-mobile`, 123 pieces) build bottom to top on the dark ground; the yard fades in over `0.58–0.66`, before the fire.
 - Phase list (desktop) / progress bar + phase name (mobile): **Temelj od kamena → Radna ploča → Ložište i luk → Stepenasta kapa → Dimnjak → Prva vatra**, driven by `bandDone()`. Counter "KOMAD n / N".
 - `0.66–0.76`: **fire.** 4 flame shapes (teardrop paths, colours `--c-fire`, `--c-fire`, `--c-ember`, `--c-flame`) inside the firebox opening, each flickering (`scaleY` 0.92–1.09, about 0.45s yoyo, random delays) + a radial warm glow (`mix-blend-mode: screen`) + 3 embers rising from the chimney top. Firebox floor in source px ≈ (1152, 998); chimney top ≈ (1000, 80).
 - `0.74–0.86`: the text swaps to "Gradimo ga za vas." + p + button "Zatražite ponudu".
@@ -229,7 +231,7 @@ Desktop: text column (x 60, width 340) + photo frame 960×720 (x 440, y 90, r20)
 ### S4 · ProcessSteps, "Korak po korak" (`#proces`)
 Desktop: left text column (eyebrow "Kako radimo", "Korak po korak.", p, counter, CTA) + steps photo 461×820 (x 540, y 40, r18) + 4 step cards on the right (x 1068, width 312) connected to orange markers (01–04) at the photo's right edge. Marker y (frame px): 790, 641, 485, 333; card centres 770, 630, 485, 335.
 Mobile: the photo covers the full sticky screen (cover, `translateX(-42px) scale(1.029)`), a dark gradient sits behind the header, and a bottom card shows the current step with 4 dots.
-- `0–0.68`: **266 stones** (`stones-stepenice.json`) build from the path up to the landing.
+- `0–0.68`: **266 stones** (`stones-stepenice.json`) build from the path up to the landing on the dark ground; the surroundings fade in over `0.68–0.76`.
 - When band *k* is done (`bandDone()[k]`): marker k pops in (`backOut`), its connector draws, and card k slides in from x+30 with its border turning `--c-fire`.
 - `0.74–0.88`: light sweep. `0.80–0.90`: CTA "Zakažite besplatan dolazak →" (**see open items**).
 - Steps: **01 Dolazak i mjerenje · 02 Izbor kamena · 03 Izgradnja · 04 Predaja.**
@@ -358,7 +360,7 @@ The approved design has no form; contact is by phone and Viber. When asked, add 
 ## 12. Performance and accessibility budget
 
 - Mobile Lighthouse: Performance ≥ 85, Accessibility ≥ 95, SEO = 100. LCP < 2.5s on 4G.
-- **Preload** `kapija-ghost.jpg` and the fonts used above the fold. Everything else loads lazily.
+- **Preload** `kapija.jpg` (the hero canvas image) and the fonts used above the fold. Everything else loads lazily.
 - Serve source photos through `@nuxt/image` at the widths the canvases need (×2 for retina, max 1920). The stone renderer loads the optimised URL (use `useImage()` to build it).
 - Total JS (excluding images) ≤ 180 KB gzip. Keep the stone JSON lazy and per section.
 - Visible focus states (2px `--c-ember` outline + offset). All buttons are real `<a>`/`<button>` elements. Contrast is at least 4.5:1.
