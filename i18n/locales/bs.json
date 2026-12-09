@@ -129,7 +129,9 @@
     "text": "Vesela b.b., 70230 Bugojno, oko 3 km od centra Bugojna. Radimo u Bugojnu i okolini.",
     "call": "Pozovi",
     "directions": "Upute do nas",
-    "centre": "Bugojno · centar"
+    "centre": "Bugojno · centar",
+    "canvasLabel": "Karta Bugojna slaže se ploča po ploča, počevši od Vesele",
+    "distance": "≈ 3 km"
   },
   "footer": {
     "rights": "© {year} Kameni Radovi Begić · Vesela b.b., 70230 Bugojno"

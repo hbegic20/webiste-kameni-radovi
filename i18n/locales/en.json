@@ -129,7 +129,9 @@
     "text": "Vesela b.b., 70230 Bugojno, about 3 km from Bugojno centre. We work in Bugojno and the surrounding area.",
     "call": "Call",
     "directions": "Get directions",
-    "centre": "Bugojno · centre"
+    "centre": "Bugojno · centre",
+    "canvasLabel": "A map of Bugojno laid slab by slab, starting from Vesela",
+    "distance": "≈ 3 km"
   },
   "footer": {
     "rights": "© {year} Kameni Radovi Begić · Vesela b.b., 70230 Bugojno"
