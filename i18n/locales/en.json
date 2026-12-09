@@ -74,7 +74,8 @@
     "counter": "Piece",
     "final": "We build it for you.",
     "finalText": "Built grills with ovens in brick and natural stone, made to measure.",
-    "cta": "Request a quote"
+    "cta": "Request a quote",
+    "canvasLabel": "A brick and stone grill being built piece by piece"
   },
   "process": {
     "1": {
