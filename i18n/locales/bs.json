@@ -3,7 +3,12 @@
     "services": "Usluge",
     "work": "Radovi",
     "process": "Kako radimo",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "label": "Glavna navigacija",
+    "home": "Kameni Radovi Begić, početna",
+    "menu": "Meni",
+    "close": "Zatvori meni",
+    "language": "Jezik"
   },
   "hero": {
     "eyebrow": "Kameni Radovi Begić · Bugojno",

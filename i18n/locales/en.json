@@ -3,7 +3,12 @@
     "services": "Services",
     "work": "Our work",
     "process": "How we work",
-    "contact": "Contact"
+    "contact": "Contact",
+    "label": "Main navigation",
+    "home": "Kameni Radovi Begić, home",
+    "menu": "Menu",
+    "close": "Close menu",
+    "language": "Language"
   },
   "hero": {
     "eyebrow": "Kameni Radovi Begić · Bugojno",
