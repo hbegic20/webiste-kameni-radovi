@@ -135,5 +135,8 @@
   },
   "footer": {
     "rights": "© {year} Kameni Radovi Begić · Vesela b.b., 70230 Bugojno"
+  },
+  "callBar": {
+    "label": "Brzi kontakt"
   }
 }
