@@ -22,6 +22,7 @@ interface Geometry {
 
 const DESIGN_SIZE = 820
 const ARCH_CENTRE = [351, 500] as const
+const ARCH = { left: 206, right: 495, spring: 381, bottom: 660, rx: 141, ry: 70 } as const
 const DESKTOP_ZOOM = 5.6
 const MOBILE_ZOOM = 6
 const MOBILE_PIN = 1700
@@ -83,22 +84,44 @@ function archPath(f: number): string {
   return `M${n(206)} ${n(660)} L${n(206)} ${n(381)} A${n(141)} ${n(70)} 0 0 1 ${n(495)} ${n(381)} L${n(495)} ${n(660)} Z`
 }
 
-function measure(zoom: number): Geometry {
+function archCovers(scale: number, vw: number, vh: number): boolean {
+  const halfW = vw / 2 / scale
+  const halfH = vh / 2 / scale
+  const [cx, cy] = ARCH_CENTRE
+  if (cx - ARCH.left < halfW || ARCH.right - cx < halfW) return false
+  if (ARCH.bottom - cy < halfH) return false
+  const rx = Math.max(ARCH.rx, (ARCH.right - ARCH.left) / 2)
+  const ry = ARCH.ry * (rx / ARCH.rx)
+  const archMid = (ARCH.left + ARCH.right) / 2
+  const dx = Math.min(1, (Math.max(Math.abs(cx - halfW - archMid), Math.abs(cx + halfW - archMid))) / rx)
+  const top = ARCH.spring - ry * Math.sqrt(1 - dx * dx)
+  return cy - top >= halfH
+}
+
+function coverZoom(base: number, f: number, vw: number, vh: number): number {
+  let zoom = base
+  while (!archCovers(f * zoom, vw, vh) && zoom < base * 4) zoom *= 1.02
+  return zoom === base ? base : zoom * 1.01
+}
+
+function measure(baseZoom: number): Geometry {
   const pinEl = pin.value!
   const photoEl = photo.value!
   const size = photoEl.offsetWidth
   const f = size / DESIGN_SIZE
   arch.value!.style.clipPath = `path('${archPath(f)}')`
+  const vw = pinEl.clientWidth
+  const vh = pinEl.clientHeight
   return {
-    vw: pinEl.clientWidth,
-    vh: pinEl.clientHeight,
+    vw,
+    vh,
     size,
     fx: photoEl.offsetLeft,
     fy: photoEl.offsetTop,
     radius: Number.parseFloat(getComputedStyle(pinEl).getPropertyValue('--r')) || 0,
     ax: ARCH_CENTRE[0] * f,
     ay: ARCH_CENTRE[1] * f,
-    zoom,
+    zoom: coverZoom(baseZoom, f, vw, vh),
   }
 }
 
@@ -115,9 +138,9 @@ function apply(g: Geometry, p: number) {
   intro.value!.style.transform = `translateY(${-24 * introOut}px)`
   final.value!.style.opacity = String(finalIn)
   final.value!.style.transform = `translateY(${24 * (1 - finalIn)}px)`
-  final.value!.style.pointerEvents = finalIn > 0.5 ? 'auto' : 'none'
-
   const textOut = segment(p, 0.64, 0.7)
+  final.value!.style.pointerEvents = finalIn > 0.5 && textOut < 0.5 ? 'auto' : 'none'
+
   text.value!.style.opacity = String(1 - textOut)
   text.value!.style.pointerEvents = textOut < 0.5 ? '' : 'none'
 
