@@ -28,27 +28,33 @@
   "services": {
     "1": {
       "title": "Grills und Brotöfen",
-      "text": "Gemauerte Grills mit Brot- und Sač-Öfen aus Ziegel und Naturstein, überdacht oder im Freien."
+      "text": "Gemauerte Grills mit Brot- und Sač-Öfen aus Ziegel und Naturstein, überdacht oder im Freien.",
+      "alt": "Gemauerter Grill aus Ziegel und Stein"
     },
     "2": {
       "title": "Kamine",
-      "text": "Innen- und Außenkamine mit Natursteinverkleidung, die wärmen und den Raum schmücken."
+      "text": "Innen- und Außenkamine mit Natursteinverkleidung, die wärmen und den Raum schmücken.",
+      "alt": "Mit Naturstein verkleideter Kamin mit gewölbtem Feuerraum"
     },
     "3": {
       "title": "Zäune und Mauern",
-      "text": "Zäune und Stützmauern aus massivem Naturstein, gebaut für Generationen."
+      "text": "Zäune und Stützmauern aus massivem Naturstein, gebaut für Generationen.",
+      "alt": "Steinmauer mit Pfeilern und Blumentöpfen"
     },
     "4": {
       "title": "Tore und Bögen",
-      "text": "Eingangstore mit Steinbogen, Pfeiler und Brunnen aus Stein."
+      "text": "Eingangstore mit Steinbogen, Pfeiler und Brunnen aus Stein.",
+      "alt": "Eingangstor mit Steinbogen"
     },
     "5": {
       "title": "Fassaden und Verkleidungen",
-      "text": "Steinplattenverkleidung für Fassaden, Sockel und Innenwände."
+      "text": "Steinplattenverkleidung für Fassaden, Sockel und Innenwände.",
+      "alt": "Haus mit Natursteinfassade"
     },
     "6": {
       "title": "Wege und Treppen",
-      "text": "Steinwege, Treppen und Hofgestaltung aus Naturstein."
+      "text": "Steinwege, Treppen und Hofgestaltung aus Naturstein.",
+      "alt": "Mit Steinplatten gepflasterter Weg"
     },
     "title": "Was wir bauen",
     "cta": "Angebot anfordern →"

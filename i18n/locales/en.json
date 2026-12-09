@@ -28,27 +28,33 @@
   "services": {
     "1": {
       "title": "Grills and bread ovens",
-      "text": "Built grills with bread and sač ovens in brick and natural stone, covered or in the open."
+      "text": "Built grills with bread and sač ovens in brick and natural stone, covered or in the open.",
+      "alt": "Built grill in brick and stone"
     },
     "2": {
       "title": "Fireplaces",
-      "text": "Indoor and outdoor fireplaces clad in natural stone that warm and adorn the space."
+      "text": "Indoor and outdoor fireplaces clad in natural stone that warm and adorn the space.",
+      "alt": "Fireplace clad in natural stone with an arched firebox"
     },
     "3": {
       "title": "Fences and walls",
-      "text": "Fences and retaining walls in solid natural stone, built to last for generations."
+      "text": "Fences and retaining walls in solid natural stone, built to last for generations.",
+      "alt": "Stone wall with pillars and flower pots"
     },
     "4": {
       "title": "Gates and arches",
-      "text": "Entrance gates with stone arches, pillars and stone fountains."
+      "text": "Entrance gates with stone arches, pillars and stone fountains.",
+      "alt": "Entrance gate with a stone arch"
     },
     "5": {
       "title": "Facades and cladding",
-      "text": "Stone slab cladding for facades, plinths and interior walls."
+      "text": "Stone slab cladding for facades, plinths and interior walls.",
+      "alt": "House with a stone-clad facade"
     },
     "6": {
       "title": "Paths and steps",
-      "text": "Stone paths, staircases and yard landscaping in natural stone."
+      "text": "Stone paths, staircases and yard landscaping in natural stone.",
+      "alt": "Path paved with stone slabs"
     },
     "title": "What we build",
     "cta": "Request a quote →"

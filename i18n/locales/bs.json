@@ -28,27 +28,33 @@
   "services": {
     "1": {
       "title": "Roštilji i krušne peći",
-      "text": "Zidani roštilji s pećima za hljeb i ispod sača, u cigli i prirodnom kamenu, pod nadstrešnicom ili na otvorenom."
+      "text": "Zidani roštilji s pećima za hljeb i ispod sača, u cigli i prirodnom kamenu, pod nadstrešnicom ili na otvorenom.",
+      "alt": "Zidani roštilj od cigle i kamena"
     },
     "2": {
       "title": "Kamini",
-      "text": "Unutrašnji i vanjski kamini obloženi prirodnim kamenom, koji griju i krase prostor."
+      "text": "Unutrašnji i vanjski kamini obloženi prirodnim kamenom, koji griju i krase prostor.",
+      "alt": "Kamin obložen prirodnim kamenom, s lučnim ložištem"
     },
     "3": {
       "title": "Ograde i zidovi",
-      "text": "Ograde i potporni zidovi od punog prirodnog kamena, građeni da traju generacijama."
+      "text": "Ograde i potporni zidovi od punog prirodnog kamena, građeni da traju generacijama.",
+      "alt": "Kamena ograda sa stubovima i cvijećem"
     },
     "4": {
       "title": "Kapije i lukovi",
-      "text": "Ulazne kapije s kamenim lukom, stubovi i česme u kamenu."
+      "text": "Ulazne kapije s kamenim lukom, stubovi i česme u kamenu.",
+      "alt": "Ulazna kapija s kamenim lukom"
     },
     "5": {
       "title": "Fasade i obloge",
-      "text": "Obloge od kamenih ploča za fasade, sokle i unutrašnje zidove."
+      "text": "Obloge od kamenih ploča za fasade, sokle i unutrašnje zidove.",
+      "alt": "Kuća s fasadom obloženom kamenom"
     },
     "6": {
       "title": "Staze i stepenice",
-      "text": "Kamene staze, stepeništa i uređenje dvorišta od prirodnog kamena."
+      "text": "Kamene staze, stepeništa i uređenje dvorišta od prirodnog kamena.",
+      "alt": "Staza popločana kamenim pločama"
     },
     "title": "Šta gradimo",
     "cta": "Zatražite ponudu →"
