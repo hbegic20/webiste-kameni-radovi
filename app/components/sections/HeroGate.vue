@@ -24,6 +24,8 @@ const DESIGN_SIZE = 820
 const ARCH_CENTRE = [351, 500] as const
 const ARCH = { left: 206, right: 495, spring: 381, bottom: 660, rx: 141, ry: 70 } as const
 const REVEAL_BASE = 0.4
+const ARCH_IMAGE_ASPECT = 780 / 586
+const ARCH_IMAGE_FOCUS_Y = 0.6
 const DESKTOP_ZOOM = 5.6
 const MOBILE_ZOOM = 6
 const MOBILE_PIN = 1700
@@ -49,6 +51,8 @@ const pin = ref<HTMLElement | null>(null)
 const stage = ref<HTMLElement | null>(null)
 const photo = ref<HTMLElement | null>(null)
 const arch = ref<HTMLElement | null>(null)
+const archImage = ref<HTMLImageElement | null>(null)
+const archFull = ref<HTMLImageElement | null>(null)
 const sweep = ref<HTMLElement | null>(null)
 const text = ref<HTMLElement | null>(null)
 const intro = ref<HTMLElement | null>(null)
@@ -162,6 +166,8 @@ function apply(g: Geometry, p: number) {
   photo.value!.style.transform = `translate(${cx - g.ax * scale - g.fx}px, ${cy - g.ay * scale - g.fy}px) scale(${scale})`
 
   arch.value!.style.opacity = String(segment(p, 0.68, 0.8))
+  if (p >= 0.6) fitArchImage(g, scale, cx, cy)
+  archFull.value!.style.opacity = String(segment(p, 0.9, 0.93))
 
   const cap = segment(p, 0.9, 1)
   caption.value!.style.opacity = String(cap)
@@ -170,8 +176,26 @@ function apply(g: Geometry, p: number) {
   scrim.value!.style.opacity = String(cap)
 }
 
+function fitArchImage(g: Geometry, scale: number, cx: number, cy: number) {
+  const f = g.size / DESIGN_SIZE
+  const left = Math.max(ARCH.left * f, g.ax - cx / scale)
+  const right = Math.min(ARCH.right * f, g.ax + (g.vw - cx) / scale)
+  const top = Math.max((ARCH.spring - ARCH.ry * 1.03) * f, g.ay - cy / scale)
+  const bottom = Math.min(ARCH.bottom * f, g.ay + (g.vh - cy) / scale)
+  const w = right - left
+  const h = bottom - top
+  if (w <= 0 || h <= 0) return
+  const boxW = w / h > ARCH_IMAGE_ASPECT ? w : h * ARCH_IMAGE_ASPECT
+  const boxH = boxW / ARCH_IMAGE_ASPECT
+  const el = archImage.value!
+  el.style.left = `${left - (boxW - w) / 2}px`
+  el.style.top = `${top - (boxH - h) * ARCH_IMAGE_FOCUS_Y}px`
+  el.style.width = `${boxW}px`
+  el.style.height = `${boxH}px`
+}
+
 function clearStyles() {
-  for (const el of [stage, photo, arch, sweep, text, intro, final, caption, scrim]) {
+  for (const el of [stage, photo, arch, archImage, archFull, sweep, text, intro, final, caption, scrim]) {
     el.value?.removeAttribute('style')
   }
 }
@@ -361,6 +385,7 @@ useGsap(root, (mm) => {
             class="hero-arch"
           >
             <img
+              ref="archImage"
               :src="archSrc"
               :alt="t('hero.archAlt')"
               width="780"
@@ -369,6 +394,15 @@ useGsap(root, (mm) => {
             >
           </div>
         </div>
+        <img
+          ref="archFull"
+          class="hero-arch-full"
+          :src="archSrc"
+          alt=""
+          width="780"
+          height="586"
+          decoding="async"
+        >
         <div
           ref="scrim"
           class="hero-scrim"
@@ -482,6 +516,17 @@ useGsap(root, (mm) => {
   height: 43.902%;
   object-fit: cover;
   object-position: 50% 60%;
+}
+
+.hero-arch-full {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .hero-scrim {
@@ -710,7 +755,8 @@ useGsap(root, (mm) => {
 
   .hero-counter,
   .hero-sweep,
-  .hero-arch {
+  .hero-arch,
+  .hero-arch-full {
     display: none;
   }
 
