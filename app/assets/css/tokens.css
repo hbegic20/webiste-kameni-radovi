@@ -1,0 +1,13 @@
+:root {
+  --c-bg: #161412;        --c-bg-2: #1C1916;     --c-bg-deep: #0F0D0B;
+  --c-surface: #211E1B;   --c-surface-2: #25211D;
+  --c-border: #2E2A26;    --c-border-2: #3A3531; --c-border-3: #4A443E;
+  --c-text: #F2EDE6;      --c-text-2: #D9D2C8;   --c-muted: #A89F94;
+  --c-faint: #8C8279;     --c-dim: #6E655D;
+  --c-fire: #E8622C;      --c-ember: #F5A623;    --c-flame: #FFD98A;
+  --f-display: 'Anton', Impact, sans-serif;
+  --f-body: 'Inter', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --r-sm: 10px; --r-md: 16px; --r-lg: 20px; --r-xl: 24px; --r-pill: 999px;
+  --container: 1240px; --gutter: 40px;
+}
