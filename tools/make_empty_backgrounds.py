@@ -35,11 +35,16 @@ def empty_background(image, pieces):
 
 
 def main():
-    root = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+    args = [arg for arg in sys.argv[1:] if arg != "--force"]
+    force = "--force" in sys.argv[1:]
+    root = Path(args[0] if args else ".")
     for name, data in JOBS:
         image = cv2.imread(str(root / "public" / "images" / f"{name}.jpg"))
         pieces = json.loads((root / "public" / "data" / data).read_text())["pieces"]
         target = root / "public" / "images" / f"{name}-empty.jpg"
+        if target.exists() and not force:
+            print(f"skip {target} (exists, use --force to overwrite)")
+            continue
         cv2.imwrite(str(target), empty_background(image, pieces), [cv2.IMWRITE_JPEG_QUALITY, 84])
         print(target)
 
