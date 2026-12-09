@@ -28,6 +28,7 @@ const MOBILE_PIN = 1700
 const FINAL_FOCUS_P = 0.64
 
 const { t } = useI18n()
+const { scrollTo } = useLenis()
 const img = useImage()
 
 const imageSrc = img('/images/kapija.jpg', { format: 'webp' })
@@ -190,7 +191,7 @@ useGsap(root, (mm) => {
     const scrollToProgress = (target: number) => {
       const st = tween.scrollTrigger
       if (!st) return
-      window.scrollTo({ top: st.start + (st.end - st.start) * target, behavior: 'instant' })
+      scrollTo(st.start + (st.end - st.start) * target, { immediate: true })
     }
     const onFinalFocus = () => {
       if (progress < 0.6 || progress > 0.66) scrollToProgress(FINAL_FOCUS_P)

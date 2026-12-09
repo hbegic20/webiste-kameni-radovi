@@ -8,9 +8,20 @@
   margin: 0;
 }
 
+:root {
+  --nav-h: 80px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --nav-h: 56px;
+  }
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scroll-padding-top: var(--nav-h);
 }
 
 body {

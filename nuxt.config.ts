@@ -13,7 +13,7 @@ export default defineNuxtConfig({
 
   devtools: { enabled: true },
 
-  css: ['~/assets/css/tokens.css', '~/assets/css/base.css'],
+  css: ['lenis/dist/lenis.css', '~/assets/css/tokens.css', '~/assets/css/base.css'],
 
   site: {
     url: siteUrl,
