@@ -26,7 +26,7 @@ The site's idea is **"kamen po kamen" (stone by stone)**. The business's real ph
 ### Commands
 ```bash
 npm run dev        # nuxi dev
-npm run generate   # nuxi generate → .output/public (what Netlify deploys)
+npm run generate   # nuxi generate → .output/public locally; on Netlify the netlify preset writes dist/ (what Netlify deploys)
 npm run preview    # serve the generated site locally
 npm run lint       # eslint (@nuxt/eslint)
 npm run typecheck  # nuxi typecheck
@@ -37,7 +37,7 @@ Before saying a task is done: `npm run lint && npm run typecheck && npm run gene
 ```toml
 [build]
   command = "npm run generate"
-  publish = ".output/public"
+  publish = "dist"
 [[headers]]
   for = "/_nuxt/*"
   [headers.values]
@@ -47,6 +47,8 @@ Before saying a task is done: `npm run lint && npm run typecheck && npm run gene
   [headers.values]
     Cache-Control = "public, max-age=2592000"
 ```
+
+On Netlify, Nitro switches to its `netlify` static preset, which writes to `dist/` (with `_headers` and `_redirects`), hence `publish = "dist"`. `@nuxt/image` is pinned to `provider: 'ipx'` in `nuxt.config.ts`; without that it auto-selects Netlify Image CDN on Netlify, whose `/.netlify/images` URLs 404 during prerender and fail the build.
 
 ---
 
