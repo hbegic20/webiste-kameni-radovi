@@ -43,8 +43,6 @@ const img = useImage()
 
 const desktopImage = img('/images/rostilj.jpg', { width: 1920, format: 'webp', quality: 90 })
 const mobileImage = img('/images/rostilj.jpg', { width: 1024, format: 'webp', quality: 90 })
-const emptyDesktop = img('/images/rostilj-empty.jpg', { width: 1920, format: 'webp', quality: 90 })
-const emptyMobile = img('/images/rostilj-empty.jpg', { width: 1024, format: 'webp', quality: 90 })
 
 const isMobile = ref(false)
 const placed = ref(0)
@@ -334,7 +332,6 @@ useGsap(root, (mm) => {
           class="work-canvas"
           :dataset="isMobile ? '/data/stones-rostilj-mobile.json' : '/data/stones-rostilj.json'"
           :image="isMobile ? mobileImage : desktopImage"
-          :ghost="isMobile ? emptyMobile : emptyDesktop"
           :crop="isMobile ? MOBILE_CROP : undefined"
           :label="t('work.canvasLabel')"
           :motion="stoneMotion"

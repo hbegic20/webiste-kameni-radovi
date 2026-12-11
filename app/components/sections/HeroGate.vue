@@ -37,13 +37,9 @@ const img = useImage()
 
 const imageSrc = img('/images/kapija.jpg', { format: 'webp', quality: 90 })
 const archSrc = img('/images/hero-kroz-luk-ograda.jpg', { format: 'webp', quality: 90 })
-const emptySrc = img('/images/kapija-empty.jpg', { format: 'webp', quality: 90 })
 
 useHead({
-  link: [
-    { rel: 'preload', as: 'image', href: emptySrc, fetchpriority: 'high' },
-    { rel: 'preload', as: 'image', href: imageSrc },
-  ],
+  link: [{ rel: 'preload', as: 'image', href: imageSrc, fetchpriority: 'high' }],
 })
 
 const root = ref<HTMLElement | null>(null)
@@ -355,20 +351,11 @@ useGsap(root, (mm) => {
           ref="photo"
           class="hero-photo"
         >
-          <img
-            class="hero-backdrop"
-            :src="emptySrc"
-            alt=""
-            width="540"
-            height="540"
-            fetchpriority="high"
-          >
           <StoneCanvas
             ref="stones"
             class="hero-canvas"
             dataset="/data/stones-kapija.json"
             :image="imageSrc"
-            :ghost="emptySrc"
             :label="t('hero.canvasLabel')"
             :motion="stoneMotion"
             fit="cover"
@@ -464,17 +451,11 @@ useGsap(root, (mm) => {
   transform-origin: 0 0;
 }
 
-.hero-backdrop,
 .hero-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-}
-
-.hero-backdrop {
-  object-fit: cover;
-  opacity: 0.4;
 }
 
 .hero-sweep {

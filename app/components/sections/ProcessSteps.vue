@@ -20,7 +20,6 @@ const { scrollTo } = useLenis()
 const img = useImage()
 
 const imageSrc = img('/images/stepenice.jpg', { format: 'webp', quality: 90 })
-const emptySrc = img('/images/stepenice-empty.jpg', { format: 'webp', quality: 90 })
 
 const steps = computed(() => MARKER_Y.map((markerY, i) => ({
   key: i + 1,
@@ -213,7 +212,6 @@ useGsap(root, (mm) => {
                 class="process-canvas"
                 dataset="/data/stones-stepenice.json"
                 :image="imageSrc"
-                :ghost="emptySrc"
                 :label="t('process.canvasLabel')"
                 :motion="stoneMotion"
                 fit="cover"
