@@ -23,7 +23,8 @@
     "archCta": "See all projects →",
     "counter": "Stone",
     "canvasLabel": "A stone gate being built stone by stone",
-    "archAlt": "A stone wall seen through the gate arch"
+    "archAlt": "A stone wall seen through the gate arch",
+    "scroll": "Scroll"
   },
   "services": {
     "1": {

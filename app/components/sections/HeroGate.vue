@@ -55,6 +55,7 @@ const intro = ref<HTMLElement | null>(null)
 const final = ref<HTMLElement | null>(null)
 const caption = ref<HTMLElement | null>(null)
 const scrim = ref<HTMLElement | null>(null)
+const scrollHint = ref<HTMLElement | null>(null)
 const stones = ref<InstanceType<typeof StoneCanvas> | null>(null)
 
 const placed = ref(0)
@@ -170,6 +171,7 @@ function apply(g: Geometry, p: number) {
   caption.value!.style.transform = `translateY(${24 * (1 - cap)}px)`
   caption.value!.style.pointerEvents = cap > 0.5 ? 'auto' : 'none'
   scrim.value!.style.opacity = String(cap)
+  scrollHint.value!.style.opacity = String(1 - segment(p, 0.005, 0.04))
 }
 
 function fitArchImage(g: Geometry, scale: number, cx: number, cy: number) {
@@ -191,7 +193,7 @@ function fitArchImage(g: Geometry, scale: number, cx: number, cy: number) {
 }
 
 function clearStyles() {
-  for (const el of [stage, photo, arch, archImage, archFull, sweep, text, intro, final, caption, scrim]) {
+  for (const el of [stage, photo, arch, archImage, archFull, sweep, text, intro, final, caption, scrim, scrollHint]) {
     el.value?.removeAttribute('style')
   }
 }
@@ -274,6 +276,25 @@ useGsap(root, (mm) => {
       ref="pin"
       class="hero-pin"
     >
+      <div
+        ref="scrollHint"
+        class="hero-scroll"
+        aria-hidden="true"
+      >
+        {{ t('hero.scroll') }}
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </div>
       <div
         ref="text"
         class="hero-text"
@@ -617,6 +638,39 @@ useGsap(root, (mm) => {
   margin-top: 32px;
 }
 
+.hero-scroll {
+  position: absolute;
+  z-index: 2;
+  left: 60px;
+  bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  pointer-events: none;
+}
+
+.hero-scroll svg {
+  color: var(--c-fire);
+  animation: hero-scroll-bounce 1.6s ease-in-out infinite;
+}
+
+@keyframes hero-scroll-bounce {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
+}
+
 @media (max-width: 767px) {
   .hero-pin {
     --s: 100cqw;
@@ -681,6 +735,12 @@ useGsap(root, (mm) => {
     bottom: 106px;
   }
 
+  .hero-scroll {
+    left: 50%;
+    bottom: 106px;
+    translate: -50% 0;
+  }
+
   .hero-caption-title {
     margin: 10px 0 20px;
     font-size: 40px;
@@ -737,7 +797,8 @@ useGsap(root, (mm) => {
   .hero-counter,
   .hero-sweep,
   .hero-arch,
-  .hero-arch-full {
+  .hero-arch-full,
+  .hero-scroll {
     display: none;
   }
 
