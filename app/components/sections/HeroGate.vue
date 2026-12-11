@@ -23,9 +23,12 @@ interface Geometry {
 const DESIGN_SIZE = 820
 const ARCH_CENTRE = [351, 500] as const
 const ARCH = { left: 206, right: 495, spring: 381, bottom: 660, rx: 141, ry: 70 } as const
-const REVEAL_BASE = 0.4
+const REVEAL_BASE = 0.75
 const ARCH_IMAGE_ASPECT = 780 / 586
 const ARCH_IMAGE_FOCUS_Y = 0.6
+const INTRO_STONES = 110
+const INTRO_DELAY = 0.4
+const INTRO_DURATION = 2.6
 const DESKTOP_ZOOM = 5.6
 const MOBILE_ZOOM = 6
 const MOBILE_PIN = 1700
@@ -56,6 +59,7 @@ const stones = ref<InstanceType<typeof StoneCanvas> | null>(null)
 
 const placed = ref(0)
 const archReady = ref(false)
+const introDone = ref(false)
 const total = ref(165)
 const isMobile = ref(false)
 
@@ -64,6 +68,8 @@ const stoneMotion = computed<StoneMotion>(() => ({
   dur: 0.06,
   drop: isMobile.value ? [228, 420] : [380, 700],
   dx: 40,
+  introCount: INTRO_STONES,
+  introScroll: 0.03,
   reveal: [0.5, 0.58],
   revealBase: REVEAL_BASE,
 }))
@@ -71,15 +77,36 @@ const stoneMotion = computed<StoneMotion>(() => ({
 let progress = 0
 let onFrame: ((p: number) => void) | null = null
 
+const introBuild = { value: 0 }
+let introTween: gsap.core.Tween | null = null
+let introAllowed = false
+let stonesReady = false
+
 function drawStones(p: number) {
-  stones.value?.render(p)
-  placed.value = stones.value?.placedCount(p) ?? 0
+  stones.value?.render(p, introBuild.value)
+  placed.value = stones.value?.placedCount(p, introBuild.value) ?? 0
+}
+
+function startIntro() {
+  if (!introAllowed || !stonesReady || introTween || introBuild.value >= 1) return
+  introTween = gsap.to(introBuild, {
+    value: 1,
+    duration: INTRO_DURATION,
+    delay: INTRO_DELAY,
+    ease: 'none',
+    onUpdate: () => drawStones(progress),
+    onComplete: () => {
+      introDone.value = true
+    },
+  })
 }
 
 function onStonesReady(renderer: StoneRenderer) {
+  stonesReady = true
   total.value = renderer.placedCount(Number.POSITIVE_INFINITY)
   if (onFrame) onFrame(progress)
   else drawStones(progress)
+  startIntro()
   ScrollTrigger.refresh()
 }
 
@@ -219,6 +246,8 @@ useGsap(root, (mm) => {
     }
 
     isMobile.value = mobile
+    introAllowed = true
+    startIntro()
     const zoom = mobile ? MOBILE_ZOOM : DESKTOP_ZOOM
     let geometry = measure(zoom)
     const state = { p: 0 }
@@ -265,6 +294,9 @@ useGsap(root, (mm) => {
     update(0)
 
     return () => {
+      introAllowed = false
+      introTween?.kill()
+      introTween = null
       onFrame = null
       final.value?.removeEventListener('focusin', onFinalFocus)
       caption.value?.removeEventListener('focusin', onCaptionFocus)
@@ -279,7 +311,7 @@ useGsap(root, (mm) => {
     id="pocetna"
     ref="root"
     class="hero"
-    :class="{ 'arch-ready': archReady }"
+    :class="{ 'arch-ready': archReady, 'intro-done': introDone }"
     aria-labelledby="hero-title"
   >
     <div
@@ -675,6 +707,18 @@ useGsap(root, (mm) => {
   text-transform: uppercase;
   color: var(--c-muted);
   pointer-events: none;
+  visibility: hidden;
+}
+
+.intro-done .hero-scroll {
+  visibility: visible;
+  animation: hero-scroll-in 0.6s ease-out;
+}
+
+@keyframes hero-scroll-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .hero-scroll svg {

@@ -30,6 +30,8 @@ export interface StoneMotion {
   dx?: number
   scaleFrom?: number
   seed?: number
+  introCount?: number
+  introScroll?: number
   reveal?: [number, number]
   revealBase?: number
 }
@@ -44,10 +46,10 @@ export interface StoneRendererOptions extends StoneMotion {
 }
 
 export interface StoneRenderer {
-  render: (p: number) => void
+  render: (p: number, intro?: number) => void
   resize: () => void
   destroy: () => void
-  placedCount: (p: number) => number
+  placedCount: (p: number, intro?: number) => number
   bandDone: () => number[]
 }
 
@@ -80,6 +82,7 @@ interface Mapping {
 
 const DEG = Math.PI / 180
 const SEED_MOD = 2147483647
+const INTRO_SPREAD = 0.75
 
 export function seededRandom(seed: number): () => number {
   let s = seed % SEED_MOD
@@ -113,6 +116,8 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     dx = 60,
     scaleFrom = 0.8,
     seed = 20261209,
+    introCount = 0,
+    introScroll = 0.1,
     ground = '#0F0D0B',
     reveal,
     revealBase = 0,
@@ -123,9 +128,16 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
   const ctx = context
 
   const count = pieces.length
+  const intros = Math.min(introCount, count)
+
+  function scheduleStart(i: number): number {
+    if (intros <= 0 || intros >= count) return count > 1 ? (i / count) * span : 0
+    if (i < intros) return (i / intros) * introScroll
+    return introScroll + ((i - intros) / (count - intros)) * (span - introScroll)
+  }
   const random = seededRandom(seed)
   const motion: PieceMotion[] = pieces.map((_, i) => ({
-    start: count > 1 ? (i / count) * span : 0,
+    start: scheduleStart(i),
     drop: drop[0] + (drop[1] - drop[0]) * random(),
     rot: (random() - 0.5) * rot * DEG,
     dx: (random() * 2 - 1) * dx,
@@ -144,6 +156,7 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
   let sprites: Sprite[] = []
   let surroundings: HTMLCanvasElement | null = null
   let lastP = 0
+  let lastIntro = 0
 
   function measure(): Mapping {
     const width = canvas.clientWidth
@@ -258,7 +271,7 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
       sprites = pieces.map(buildSprite)
       surroundings = buildSurroundings()
     }
-    render(lastP)
+    render(lastP, lastIntro)
   }
 
   function drawBackground(p: number) {
@@ -284,8 +297,16 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     }
   }
 
-  function render(p: number) {
+  function pieceT(i: number, p: number, intro: number): number {
+    const t = clamp01((p - motion[i]!.start) / dur)
+    if (i >= introCount || intro <= 0) return t
+    const introT = clamp01((intro - (i / introCount) * INTRO_SPREAD) / (1 - INTRO_SPREAD))
+    return Math.max(t, introT)
+  }
+
+  function render(p: number, intro = 0) {
     lastP = p
+    lastIntro = intro
     if (sprites.length !== count) return
     const { dpr } = map
     smooth(ctx)
@@ -302,8 +323,11 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
 
     for (let i = 0; i < count; i++) {
       const m = motion[i]!
-      const t = clamp01((p - m.start) / dur)
-      if (t <= 0) break
+      const t = pieceT(i, p, intro)
+      if (t <= 0) {
+        if (i >= introCount) break
+        continue
+      }
       const s = sprites[i]!
       if (t >= 1) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -335,11 +359,11 @@ export function createStoneRenderer(canvas: HTMLCanvasElement, options: StoneRen
     ctx.globalAlpha = 1
   }
 
-  function placedCount(p: number): number {
+  function placedCount(p: number, intro = 0): number {
     let placed = 0
-    for (const m of motion) {
-      if (p >= m.start + dur) placed++
-      else break
+    for (let i = 0; i < count; i++) {
+      if (pieceT(i, p, intro) >= 1) placed++
+      else if (i >= introCount) break
     }
     return placed
   }

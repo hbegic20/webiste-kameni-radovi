@@ -27,6 +27,7 @@ const canvasEl = ref<HTMLCanvasElement | null>(null)
 const renderer = shallowRef<StoneRenderer | null>(null)
 
 let progress = 0
+let introProgress = 0
 let disposed = false
 let started = false
 let buildId = 0
@@ -60,14 +61,15 @@ async function build() {
     crop: props.crop,
     ground,
   })
-  created.render(progress)
+  created.render(progress, introProgress)
   renderer.value = created
   emit('ready', created)
 }
 
-function render(p: number) {
+function render(p: number, intro = 0) {
   progress = p
-  renderer.value?.render(p)
+  introProgress = intro
+  renderer.value?.render(p, intro)
 }
 
 function start() {
@@ -117,7 +119,7 @@ onBeforeUnmount(() => {
 defineExpose({
   render,
   renderer,
-  placedCount: (p: number) => renderer.value?.placedCount(p) ?? 0,
+  placedCount: (p: number, intro = 0) => renderer.value?.placedCount(p, intro) ?? 0,
   bandDone: () => renderer.value?.bandDone() ?? [],
 })
 </script>
