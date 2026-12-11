@@ -120,7 +120,7 @@
       "Stone steps and path",
       "Well clad in stone"
     ],
-    "reelViews": "{n} views",
+    "reelViews": "views",
     "watch": "Watch on Facebook",
     "phoneLabel": "Reels from the Kameni Radovi Begić page"
   },
@@ -135,13 +135,13 @@
     "distance": "≈ 3 km"
   },
   "footer": {
-    "rights": "© {year} Kameni Radovi Begić · Vesela b.b., 70230 Bugojno"
+    "rights": "Kameni Radovi Begić · Vesela b.b., 70230 Bugojno"
   },
   "callBar": {
     "label": "Quick contact"
   },
   "seo": {
-    "title": "Kameni Radovi Begić – stonemasonry, stone grills and stone fences {'|'} Bugojno",
+    "title": "Kameni Radovi Begić – stonemasonry, stone grills and stone fences",
     "description": "Built stone grills, stone fences, arched gates, fireplaces and natural stone facades by Kameni Radovi Begić in Vesela near Bugojno. Call us on 061 764 068.",
     "ogImageAlt": "Stone gate with an arch, Kameni Radovi Begić, Bugojno"
   }

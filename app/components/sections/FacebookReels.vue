@@ -40,7 +40,7 @@ const titles = computed(() => (tm('fb.reels') as unknown[]).map(m => rt(m as Par
 
 const reels = computed(() => REELS.map((reel, i) => {
   const title = titles.value[i] ?? ''
-  const views = t('fb.reelViews', { n: formatCompact(reel.views, locale.value) })
+  const views = `${formatCompact(reel.views, locale.value)} ${t('fb.reelViews')}`
   return {
     key: reel.image,
     src: img(reel.image, { format: 'webp', quality: 90 }),

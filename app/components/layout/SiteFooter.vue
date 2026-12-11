@@ -8,7 +8,7 @@ const year = new Date().getFullYear()
 <template>
   <footer class="site-footer">
     <p class="site-footer-rights">
-      {{ t('footer.rights', { year }) }}
+      © {{ year }} {{ t('footer.rights') }}
     </p>
     <a
       class="site-footer-link"

@@ -8,11 +8,12 @@ const site = useSiteConfig()
 const base = computed(() => String(site.url ?? '').replace(/\/$/, ''))
 const pageUrl = computed(() => `${base.value}${localePath('/') === '/' ? '' : localePath('/')}`)
 const ogImage = computed(() => `${base.value}/og-image.jpg`)
+const title = computed(() => `${t('seo.title')} | Bugojno`)
 
 useSeoMeta({
-  title: () => t('seo.title'),
+  title: () => title.value,
   description: () => t('seo.description'),
-  ogTitle: () => t('seo.title'),
+  ogTitle: () => title.value,
   ogDescription: () => t('seo.description'),
   ogType: 'website',
   ogSiteName: BUSINESS_NAME,
@@ -21,7 +22,7 @@ useSeoMeta({
   ogImageHeight: 630,
   ogImageAlt: () => t('seo.ogImageAlt'),
   twitterCard: 'summary_large_image',
-  twitterTitle: () => t('seo.title'),
+  twitterTitle: () => title.value,
   twitterDescription: () => t('seo.description'),
   twitterImage: () => ogImage.value,
 })
