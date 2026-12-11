@@ -44,6 +44,10 @@ const reels = computed(() => REELS.map((reel, i) => {
   return {
     key: reel.image,
     src: img(reel.image, { format: 'webp', quality: 90 }),
+    card: img.getSizes(reel.image, {
+      sizes: 'xs:112px sm:112px md:190px lg:190px xl:190px',
+      modifiers: { format: 'webp', quality: 90 },
+    }),
     title,
     views,
     label: `${title}, ${views}. ${t('fb.watch')}`,
@@ -333,7 +337,9 @@ useGsap(root, (mm) => {
             :aria-label="card.label"
           >
             <img
-              :src="card.src"
+              :src="card.card.src"
+              :srcset="card.card.srcset"
+              :sizes="card.card.sizes"
               alt=""
               width="382"
               height="682"
@@ -362,7 +368,7 @@ useGsap(root, (mm) => {
               :href="FACEBOOK_REELS_URL"
               target="_blank"
               rel="noopener"
-              :aria-label="`${t('fb.phoneLabel')}: ${activeReel.label}`"
+              :aria-label="`${FACEBOOK_PAGE_NAME}, ${activeReel.label}`"
             >
               <img
                 v-for="(reel, i) in reels"

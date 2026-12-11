@@ -33,6 +33,20 @@ const slabs = computed(() => SLAB_PHOTOS.map((photo, i) => ({
 })))
 
 const root = ref<HTMLElement | null>(null)
+const near = ref(false)
+let nearObserver: IntersectionObserver | undefined
+
+onMounted(() => {
+  if (!root.value) return
+  nearObserver = new IntersectionObserver((entries) => {
+    if (!entries.some(entry => entry.isIntersecting)) return
+    near.value = true
+    nearObserver?.disconnect()
+  }, { rootMargin: '100% 0px' })
+  nearObserver.observe(root.value)
+})
+
+onBeforeUnmount(() => nearObserver?.disconnect())
 const pin = ref<HTMLElement | null>(null)
 const slabEls: HTMLElement[] = []
 const shadeEls: HTMLElement[] = []
@@ -130,6 +144,7 @@ useGsap(root, (mm) => {
     id="usluge"
     ref="root"
     class="services"
+    :class="{ 'is-near': near }"
     aria-labelledby="services-title"
   >
     <div
@@ -348,6 +363,14 @@ useGsap(root, (mm) => {
   position: relative;
   min-height: 0;
   background: var(--c-bg-deep);
+}
+
+.services-slab-photo img {
+  display: none;
+}
+
+.is-near .services-slab-photo img {
+  display: block;
 }
 
 .services-slab-photo img {

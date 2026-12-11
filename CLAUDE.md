@@ -46,6 +46,14 @@ Before saying a task is done: `npm run lint && npm run typecheck && npm run gene
   for = "/images/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/_ipx/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
 ```
 
 On Netlify, Nitro switches to its `netlify` static preset, which writes to `dist/` (with `_headers` and `_redirects`), hence `publish = "dist"`. `@nuxt/image` is pinned to `provider: 'ipx'` in `nuxt.config.ts`; without that it auto-selects Netlify Image CDN on Netlify, whose `/.netlify/images` URLs 404 during prerender and fail the build.
@@ -96,15 +104,14 @@ Copy `images/`, `data/` and `cursors/` into `public/`, and `tools/` to the repo 
 
 | File | Use |
 |---|---|
-| `images/kapija.jpg`, `kapija-ghost.jpg` | S1 gate photo. The ghost (gate darkened to a silhouette) is **no longer used**, see §5 |
+| `images/kapija.jpg` | S1 gate photo (the old `kapija-ghost.jpg` silhouette was removed, see §5; it is in git history) |
 | `images/hero-kroz-luk-ograda.jpg` | S1 photo seen through the arch (background **C**, the stone fence) |
-| `images/rostilj.jpg` (2048×1536), `rostilj-ghost.jpg` | S3 grill photo (ghost no longer used) |
-| `images/stepenice.jpg`, `stepenice-ghost.jpg` | S4 stone steps (frame from a reel, 882×1568; ghost no longer used) |
+| `images/rostilj.jpg` (2048×1536) | S3 grill photo (ghost removed) |
+| `images/stepenice.jpg` | S4 stone steps (frame from a reel, 882×1568; ghost removed) |
 | `images/{kapija,rostilj,stepenice}-empty.jpg` | **Not present yet.** Optional "empty" backdrops: the photo with the structure removed by a **hand-made generative fill** (Photoshop / Photopea), same size as the photo. When one exists, pass it to that section's `StoneCanvas` as `ghost` and the renderer uses it instead of the cut-out photo. The owner rejected the blurred automatic fill from `tools/make_empty_backgrounds.py` (it skips existing files; `--force` overwrites, never use it on hand-edited ones) |
 | `images/mapa-bugojno-dark.jpg` | S6 map of Bugojno, restyled dark (from OpenStreetMap) |
 | `images/usluge-*.jpg` | S2 service slab photos (kamin, ograda, fasada, staza). Roštilj uses `rostilj.jpg`, kapije uses `kapija.jpg` |
 | `images/reels/*.jpg` | S5 reel thumbnails |
-| `images/alt-*.jpg` | not used, kept as alternatives |
 | `data/stones-kapija.json` | 165 gate stones |
 | `data/stones-rostilj.json` | 450 grill bricks and stones, with `band` 0–4 (base, counter, firebox, hood, chimney) |
 | `data/stones-rostilj-mobile.json` | 123 larger grouped pieces for phones |
@@ -334,7 +341,7 @@ Desktop: text column (x 80, width 420): eyebrow "Lokacija", h2, address p, big p
 | contact.centre | Bugojno · centar | Bugojno · Zentrum | Bugojno · centre |
 | footer.rights | Kameni Radovi Begić · Vesela b.b., 70230 Bugojno (rendered after `© {year}` in code) | (same) | (same) |
 
-i18n config: `strategy: 'prefix_except_default'`, `defaultLocale: 'bs'`, set `baseUrl`, and use `useLocaleHead()` for `hreflang` and `lang`. Browser-language redirect only at `/`, remembered in a cookie.
+i18n config: `strategy: 'prefix_except_default'`, `defaultLocale: 'bs'`, set `baseUrl`, and use `useLocaleHead()` for `hreflang` and `lang`. **No automatic language redirect** (owner decision): `/` is always Bosnian and visitors switch with BS · DE · EN. `detectBrowserLanguage` is off; the old client-side redirect also re-rendered the whole page and broke hydration.
 
 **Key shape in the JSON files:** entries written as "Title — text" are split into `{ title, text }` (`services.1`…`services.6`, `process.1`…`process.4`); `work.phases` is an array of 6 strings; `fb.stats` is `{ views, followers, reels }`.
 

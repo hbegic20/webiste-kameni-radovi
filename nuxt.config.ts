@@ -63,11 +63,7 @@ export default defineNuxtConfig({
     bundle: {
       dropMessageCompiler: true,
     },
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'i18n_redirected',
-      redirectOn: 'root',
-    },
+    detectBrowserLanguage: false,
   },
 
   image: {

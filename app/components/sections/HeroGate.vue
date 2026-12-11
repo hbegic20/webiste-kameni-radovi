@@ -39,7 +39,7 @@ const imageSrc = img('/images/kapija.jpg', { format: 'webp', quality: 90 })
 const archSrc = img('/images/hero-kroz-luk-ograda.jpg', { format: 'webp', quality: 90 })
 
 useHead({
-  link: [{ rel: 'preload', as: 'image', href: imageSrc, fetchpriority: 'high' }],
+  link: [{ rel: 'preload', as: 'image', href: imageSrc }],
 })
 
 const root = ref<HTMLElement | null>(null)
@@ -59,6 +59,7 @@ const scrollHint = ref<HTMLElement | null>(null)
 const stones = ref<InstanceType<typeof StoneCanvas> | null>(null)
 
 const placed = ref(0)
+const archReady = ref(false)
 const total = ref(165)
 const isMobile = ref(false)
 
@@ -162,6 +163,7 @@ function apply(g: Geometry, p: number) {
   const cy = lerp(g.fy + g.ay, g.vh / 2, z)
   photo.value!.style.transform = `translate(${cx - g.ax * scale - g.fx}px, ${cy - g.ay * scale - g.fy}px) scale(${scale})`
 
+  if (p > 0.3 && !archReady.value) archReady.value = true
   arch.value!.style.opacity = String(segment(p, 0.68, 0.8))
   if (p >= 0.6) fitArchImage(g, scale, cx, cy)
   archFull.value!.style.opacity = String(segment(p, 0.9, 0.93))
@@ -197,6 +199,17 @@ function clearStyles() {
     el.value?.removeAttribute('style')
   }
 }
+
+onMounted(() => {
+  const prepareArch = () => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500))
+    idle(() => {
+      archReady.value = true
+    }, { timeout: 4000 })
+  }
+  if (document.readyState === 'complete') prepareArch()
+  else window.addEventListener('load', prepareArch, { once: true })
+})
 
 useGsap(root, (mm) => {
   mm.add(MOTION_QUERIES, (context) => {
@@ -270,6 +283,7 @@ useGsap(root, (mm) => {
     id="pocetna"
     ref="root"
     class="hero"
+    :class="{ 'arch-ready': archReady }"
     aria-labelledby="hero-title"
   >
     <div
@@ -398,6 +412,7 @@ useGsap(root, (mm) => {
               :alt="t('hero.archAlt')"
               width="780"
               height="586"
+              loading="lazy"
               decoding="async"
             >
           </div>
@@ -409,6 +424,7 @@ useGsap(root, (mm) => {
           alt=""
           width="780"
           height="586"
+          loading="lazy"
           decoding="async"
         >
         <div
@@ -508,6 +524,16 @@ useGsap(root, (mm) => {
   inset: 0;
   opacity: 0;
   pointer-events: none;
+}
+
+.hero-arch img,
+.hero-arch-full {
+  display: none;
+}
+
+.arch-ready .hero-arch img,
+.arch-ready .hero-arch-full {
+  display: block;
 }
 
 .hero-arch img {
