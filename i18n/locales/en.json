@@ -139,5 +139,10 @@
   },
   "callBar": {
     "label": "Quick contact"
+  },
+  "seo": {
+    "title": "Kameni Radovi Begić – stonemasonry, stone grills and stone fences {'|'} Bugojno",
+    "description": "Built stone grills, stone fences, arched gates, fireplaces and natural stone facades by Kameni Radovi Begić in Vesela near Bugojno. Call us on 061 764 068.",
+    "ogImageAlt": "Stone gate with an arch, Kameni Radovi Begić, Bugojno"
   }
 }
