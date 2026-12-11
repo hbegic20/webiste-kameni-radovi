@@ -368,7 +368,7 @@ useGsap(root, (mm) => {
               :href="FACEBOOK_REELS_URL"
               target="_blank"
               rel="noopener"
-              :aria-label="`${FACEBOOK_PAGE_NAME}, ${activeReel.label}`"
+              :aria-label="`${FACEBOOK_PAGE_NAME} ${activeReel.title} ${activeReel.views} – ${t('fb.watch')}`"
             >
               <img
                 v-for="(reel, i) in reels"

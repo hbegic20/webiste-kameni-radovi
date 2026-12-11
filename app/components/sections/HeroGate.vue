@@ -38,10 +38,6 @@ const img = useImage()
 const imageSrc = img('/images/kapija.jpg', { format: 'webp', quality: 90 })
 const archSrc = img('/images/hero-kroz-luk-ograda.jpg', { format: 'webp', quality: 90 })
 
-useHead({
-  link: [{ rel: 'preload', as: 'image', href: imageSrc }],
-})
-
 const root = ref<HTMLElement | null>(null)
 const pin = ref<HTMLElement | null>(null)
 const stage = ref<HTMLElement | null>(null)

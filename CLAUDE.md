@@ -373,7 +373,7 @@ The approved design has no form; contact is by phone and Viber. When asked, add 
 ## 12. Performance and accessibility budget
 
 - Mobile Lighthouse: Performance ≥ 85, Accessibility ≥ 95, SEO = 100. LCP < 2.5s on 4G.
-- **Preload** `kapija.jpg` (the hero canvas image, high priority) and the fonts used above the fold. Everything else loads lazily.
+- Do **not** preload `kapija.jpg`: on slow mobile it competed with the Anton font that the LCP heading waits for. The hero canvas loads it right after the JS. Everything else loads lazily.
 - Serve source photos through `@nuxt/image` at the widths the canvases need (×2 for retina, max 1920). The stone renderer loads the optimised URL (use `useImage()` to build it).
 - Total JS (excluding images) ≤ 180 KB gzip. Keep the stone JSON lazy and per section.
 - Visible focus states (2px `--c-ember` outline + offset). All buttons are real `<a>`/`<button>` elements. Contrast is at least 4.5:1.
