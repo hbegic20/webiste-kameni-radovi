@@ -330,11 +330,13 @@ Desktop: text column (x 80, width 420): eyebrow "Lokacija", h2, address p, big p
 | contact.call | Pozovi | Anrufen | Call |
 | contact.directions | Upute do nas | Route planen | Get directions |
 | contact.centre | Bugojno · centar | Bugojno · Zentrum | Bugojno · centre |
-| footer.rights | © {year} Kameni Radovi Begić · Vesela b.b., 70230 Bugojno | (same) | (same) |
+| footer.rights | Kameni Radovi Begić · Vesela b.b., 70230 Bugojno (rendered after `© {year}` in code) | (same) | (same) |
 
 i18n config: `strategy: 'prefix_except_default'`, `defaultLocale: 'bs'`, set `baseUrl`, and use `useLocaleHead()` for `hreflang` and `lang`. Browser-language redirect only at `/`, remembered in a cookie.
 
 **Key shape in the JSON files:** entries written as "Title — text" are split into `{ title, text }` (`services.1`…`services.6`, `process.1`…`process.4`); `work.phases` is an array of 6 strings; `fb.stats` is `{ views, followers, reels }`.
+
+**Messages must be plain text.** The vue-i18n message compiler is dropped to stay inside the JS budget (`i18n.bundle.dropMessageCompiler`), so locale strings must not contain `{placeholders}`, `|` (plural separator) or `@` (linked messages): the server would format them and the client would not, which breaks the text and hydration. Compose dynamic parts in code instead (the footer year, reel view counts and the ` | Bugojno` title suffix already do this).
 
 **Number formats:** bs and de use a comma ("1,5K"); en uses a point ("1.5K").
 
