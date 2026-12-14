@@ -154,11 +154,11 @@ Copy `images/`, `data/` and `cursors/` into `public/`, and `tools/` to the repo 
 
 ## 4. Global UI
 
-- **SiteNav** (desktop, 80px): logo mark (three stones and a flame) + "KAMENI RADOVI **BEGIĆ**" (Anton), anchor links (Usluge, Radovi, Kako radimo, Kontakt), language switch BS · DE · EN, and a phone pill `061 764 068` (`tel:+38761764068`). **Mobile** (56px): logo + menu button (sheet with the links and language switch). Background `rgba(22,20,18,.92)` with a bottom border.
+- **SiteNav** (desktop, 80px): logo mark (three stones and a flame) + "KAMENI RADOVI **BEGIĆ**" (Anton), language switch BS · DE · EN, and a phone pill `061 764 068` (`tel:+38761764068`). **Mobile** (56px): logo + language switch. **No section links and no menu** (owner decision: the scroll builds lead the visitor through the page). Background `rgba(22,20,18,.92)` with a bottom border.
 - **MobileCallBar** (phones only): fixed at the bottom with 12px insets. "061 764 068" (fire, with phone icon) + "Viber" (`viber://chat?number=%2B38761764068`). Stays visible at all times; every pinned section must leave its bottom 90px clear.
 - **SiteFooter:** © year, Kameni Radovi Begić, Vesela b.b., 70230 Bugojno, and a Facebook link.
 - **Lenis:** one instance. `lenis.on('scroll', ScrollTrigger.update)`; `gsap.ticker.add(t => lenis.raf(t * 1000))`; `gsap.ticker.lagSmoothing(0)`. Disable it when reduced motion is on.
-- Anchor links scroll with `lenis.scrollTo('#id', { offset: -80 })`.
+- In-page anchor links (logo, hero buttons) scroll with `lenis.scrollTo('#id', { offset: -80 })`.
 
 ---
 

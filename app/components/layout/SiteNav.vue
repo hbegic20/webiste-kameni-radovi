@@ -1,18 +1,8 @@
 <script setup lang="ts">
 import { PHONE_DISPLAY, PHONE_HREF } from '~/utils/contact'
 
-const COMPACT_QUERY = '(max-width: 1079px)'
-
 const { t, locale, locales } = useI18n()
 const switchLocalePath = useSwitchLocalePath()
-const { stop: stopScroll, start: startScroll, lenis } = useLenis()
-
-const links = computed(() => [
-  { id: 'usluge', label: t('nav.services') },
-  { id: 'radovi', label: t('nav.work') },
-  { id: 'proces', label: t('nav.process') },
-  { id: 'kontakt', label: t('nav.contact') },
-])
 
 const languages = computed(() => locales.value.map(l => ({
   code: l.code,
@@ -21,88 +11,15 @@ const languages = computed(() => locales.value.map(l => ({
   to: switchLocalePath(l.code),
   current: l.code === locale.value,
 })))
-
-const open = ref(false)
-const menuButton = ref<HTMLButtonElement | null>(null)
-const sheet = ref<HTMLElement | null>(null)
-
-let compactQuery: MediaQueryList | undefined
-
-function lockScroll(locked: boolean) {
-  if (lenis.value) {
-    if (locked) stopScroll()
-    else startScroll()
-    return
-  }
-  document.documentElement.style.overflow = locked ? 'hidden' : ''
-}
-
-function setOpen(value: boolean, restoreFocus = false) {
-  if (open.value === value) return
-  open.value = value
-  lockScroll(value)
-  if (value) {
-    nextTick(() => sheet.value?.querySelector<HTMLElement>('a')?.focus())
-  }
-  else if (restoreFocus) {
-    menuButton.value?.focus()
-  }
-}
-
-function focusables(): HTMLElement[] {
-  const inSheet = Array.from(sheet.value?.querySelectorAll<HTMLElement>('a[href], button') ?? [])
-  return menuButton.value ? [menuButton.value, ...inSheet] : inSheet
-}
-
-function onKeydown(event: KeyboardEvent) {
-  if (!open.value) return
-  if (event.key === 'Escape') {
-    event.preventDefault()
-    setOpen(false, true)
-    return
-  }
-  if (event.key !== 'Tab') return
-  const items = focusables()
-  const first = items[0]
-  const last = items[items.length - 1]
-  if (!first || !last) return
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault()
-    last.focus()
-  }
-  else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault()
-    first.focus()
-  }
-}
-
-function onCompactChange(event: MediaQueryListEvent) {
-  if (!event.matches) setOpen(false)
-}
-
-onMounted(() => {
-  compactQuery = window.matchMedia(COMPACT_QUERY)
-  compactQuery.addEventListener('change', onCompactChange)
-})
-
-onBeforeUnmount(() => {
-  compactQuery?.removeEventListener('change', onCompactChange)
-  if (open.value) lockScroll(false)
-})
 </script>
 
 <template>
-  <header
-    class="site-nav"
-    :class="{ 'is-open': open }"
-    @keydown="onKeydown"
-  >
+  <header class="site-nav">
     <div class="site-nav-bar">
       <a
         class="site-nav-brand"
         href="#pocetna"
         :aria-label="t('nav.home')"
-        @click="setOpen(false)"
       >
         <svg
           class="site-nav-mark"
@@ -135,20 +52,6 @@ onBeforeUnmount(() => {
           aria-hidden="true"
         >Kameni Radovi <span class="site-nav-fire">Begić</span></span>
       </a>
-
-      <nav
-        class="site-nav-links"
-        :aria-label="t('nav.label')"
-      >
-        <ul>
-          <li
-            v-for="link in links"
-            :key="link.id"
-          >
-            <a :href="`#${link.id}`">{{ link.label }}</a>
-          </li>
-        </ul>
-      </nav>
 
       <ul
         class="site-nav-lang"
@@ -188,76 +91,6 @@ onBeforeUnmount(() => {
         </svg>
         {{ PHONE_DISPLAY }}
       </a>
-
-      <button
-        ref="menuButton"
-        type="button"
-        class="site-nav-menu"
-        aria-controls="site-nav-sheet"
-        :aria-expanded="open ? 'true' : 'false'"
-        @click="setOpen(!open)"
-      >
-        <span class="visually-hidden">{{ open ? t('nav.close') : t('nav.menu') }}</span>
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <path
-            v-if="open"
-            d="M6 6l12 12M18 6L6 18"
-          />
-          <path
-            v-else
-            d="M4 8h16M4 16h16"
-          />
-        </svg>
-      </button>
-    </div>
-
-    <div
-      id="site-nav-sheet"
-      ref="sheet"
-      class="site-nav-sheet"
-      :inert="!open"
-    >
-      <nav :aria-label="t('nav.label')">
-        <ul class="site-nav-sheet-links">
-          <li
-            v-for="link in links"
-            :key="link.id"
-          >
-            <a
-              :href="`#${link.id}`"
-              @click="setOpen(false)"
-            >{{ link.label }}</a>
-          </li>
-        </ul>
-      </nav>
-      <ul
-        class="site-nav-lang site-nav-sheet-lang"
-        :aria-label="t('nav.language')"
-      >
-        <li
-          v-for="lang in languages"
-          :key="lang.code"
-        >
-          <NuxtLink
-            :to="lang.to"
-            :lang="lang.language"
-            :hreflang="lang.language"
-            :aria-current="lang.current ? 'true' : undefined"
-            @click="setOpen(false)"
-          >
-            {{ lang.code.toUpperCase() }}<span class="visually-hidden"> {{ lang.name }}</span>
-          </NuxtLink>
-        </li>
-      </ul>
     </div>
   </header>
 </template>
@@ -323,27 +156,9 @@ onBeforeUnmount(() => {
   color: var(--c-fire);
 }
 
-.site-nav-links ul {
-  display: flex;
-  gap: 32px;
-}
-
-.site-nav-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--c-text-2);
-  transition: color 0.2s;
-}
-
-.site-nav-links a:hover {
-  color: var(--c-text);
-}
-
 .site-nav-lang {
   display: flex;
+  flex: none;
   align-items: center;
   font-family: var(--f-mono);
   font-size: 13px;
@@ -398,86 +213,10 @@ onBeforeUnmount(() => {
   border-color: var(--c-fire);
 }
 
-.site-nav-menu {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-right: -10px;
-  color: var(--c-text);
-}
-
-.site-nav-sheet {
-  display: none;
-}
-
 @media (max-width: 1079px) {
   .site-nav-bar {
     gap: 16px;
     padding: 0 40px;
-  }
-
-  .site-nav-bar > .site-nav-links,
-  .site-nav-bar > .site-nav-lang {
-    display: none;
-  }
-
-  .site-nav-menu {
-    display: inline-flex;
-  }
-
-  .site-nav-sheet {
-    position: fixed;
-    top: var(--nav-h);
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-    padding: 32px 40px 120px;
-    overflow-y: auto;
-    background: var(--c-bg);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-12px);
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
-  }
-
-  .is-open .site-nav-sheet {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
-  }
-
-  .site-nav-sheet-links li {
-    border-bottom: 1px solid var(--c-border);
-  }
-
-  .site-nav-sheet-links a {
-    display: flex;
-    align-items: center;
-    min-height: 72px;
-    font-family: var(--f-display);
-    font-size: 40px;
-    line-height: 1;
-    text-transform: uppercase;
-    color: var(--c-text);
-  }
-
-  .site-nav-sheet-links a:hover {
-    color: var(--c-fire);
-  }
-
-  .site-nav-sheet-lang {
-    font-size: 15px;
-  }
-
-  .site-nav-sheet-lang a {
-    min-width: 48px;
-    min-height: 48px;
   }
 }
 
@@ -499,13 +238,30 @@ onBeforeUnmount(() => {
     display: none;
   }
 
-  .site-nav-sheet {
-    padding: 24px 16px 120px;
+  .site-nav-lang {
+    margin-right: -6px;
   }
 
-  .site-nav-sheet-links a {
-    min-height: 64px;
-    font-size: 34px;
+  .site-nav-lang a {
+    min-width: 30px;
   }
 }
 </style>
+
+@media (max-width: 359px) {
+  .site-nav-bar {
+    gap: 8px;
+  }
+
+  .site-nav-brand {
+    gap: 8px;
+  }
+
+  .site-nav-wordmark {
+    font-size: 16px;
+  }
+
+  .site-nav-lang a {
+    min-width: 26px;
+  }
+}
